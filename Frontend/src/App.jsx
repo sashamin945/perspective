@@ -1,122 +1,46 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+import RoleSelect from "./pages/RoleSelect";
+import RegisterUser from "./pages/RegisterUser";
+import RegisterMaster from "./pages/RegisterMaster";
+import UserHome from "./pages/UserHome";
+import MasterHome from "./pages/MasterHome";
+import CreateRequest from "./pages/CreateRequest";
+import RequestCardUser from "./pages/RequestCardUser";
+import RequestCardMaster from "./pages/RequestCardMaster";
+import MyRequests from "./pages/MyRequests";
+import Profile from "./pages/Profile";
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <BrowserRouter>
+      {}
+      <nav style={{ padding: "10px", background: "#6E5BFA", marginBottom: "20px" }}>
+        <Link to="/" style={{ color: "white", marginRight: "10px" }}>Роль</Link>
+        <Link to="/register-user" style={{ color: "white", marginRight: "10px" }}>Рег. юзер</Link>
+        <Link to="/register-master" style={{ color: "white", marginRight: "10px" }}>Рег. мастер</Link>
+        <Link to="/user-home" style={{ color: "white", marginRight: "10px" }}>Главная юзер</Link>
+        <Link to="/master-home" style={{ color: "white", marginRight: "10px" }}>Главная мастер</Link>
+        <Link to="/create-request" style={{ color: "white", marginRight: "10px" }}>Создать заявку</Link>
+        <Link to="/my-requests" style={{ color: "white", marginRight: "10px" }}>Мои заявки</Link>
+        <Link to="/profile" style={{ color: "white" }}>Профиль</Link>
+      </nav>
 
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+      <div style={{ padding: "20px" }}>
+        <Routes>
+          <Route path="/" element={<RoleSelect />} />
+          <Route path="/register-user" element={<RegisterUser />} />
+          <Route path="/register-master" element={<RegisterMaster />} />
+          <Route path="/user-home" element={<UserHome />} />
+          <Route path="/master-home" element={<MasterHome />} />
+          <Route path="/create-request" element={<CreateRequest />} />
+          <Route path="/request-user/:id" element={<RequestCardUser />} />
+          <Route path="/request-master/:id" element={<RequestCardMaster />} />
+          <Route path="/my-requests" element={<MyRequests />} />
+          <Route path="/profile" element={<Profile />} />
+        </Routes>
+      </div>
+    </BrowserRouter>
+  );
 }
 
-export default App
+export default App;
