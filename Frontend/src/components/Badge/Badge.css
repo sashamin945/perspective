@@ -1,0 +1,52 @@
+.ui-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+
+.ui-badge-new {
+  background: #FFE66D;
+  color: #806900;
+}
+
+.ui-badge-accepted {
+  background: #DCE7FF;
+  color: #315A9B;
+}
+
+.ui-badge-progress {
+  background: #3B5FA8;
+  color: #FFFFFF;
+}
+
+.ui-badge-completed {
+  background: #D9F5E3;
+  color: #247342;
+}
+
+.ui-badge-cancelled {
+  background: #FFD6D6;
+  color: #C93636;
+}
+
+
+.ui-badge-small {
+  padding: 4px 10px;
+  font-size: 11px;
+}
+
+.ui-badge-medium {
+  padding: 6px 14px;
+  font-size: 13px;
+}
+
+.ui-badge-large {
+  padding: 8px 18px;
+  font-size: 15px;
+}

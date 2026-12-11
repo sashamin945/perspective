@@ -1,4 +1,11 @@
-import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Link,
+  useLocation,
+} from "react-router-dom";
+
 import RoleSelect from "./pages/RoleSelect";
 import RegisterUser from "./pages/RegisterUser";
 import RegisterMaster from "./pages/RegisterMaster";
@@ -10,22 +17,63 @@ import RequestCardMaster from "./pages/RequestCardMaster";
 import MyRequests from "./pages/MyRequests";
 import Profile from "./pages/Profile";
 
-function App() {
-  return (
-    <BrowserRouter>
-      {}
-      <nav style={{ padding: "10px", background: "#6E5BFA", marginBottom: "20px" }}>
-        <Link to="/" style={{ color: "white", marginRight: "10px" }}>Роль</Link>
-        <Link to="/register-user" style={{ color: "white", marginRight: "10px" }}>Рег. юзер</Link>
-        <Link to="/register-master" style={{ color: "white", marginRight: "10px" }}>Рег. мастер</Link>
-        <Link to="/user-home" style={{ color: "white", marginRight: "10px" }}>Главная юзер</Link>
-        <Link to="/master-home" style={{ color: "white", marginRight: "10px" }}>Главная мастер</Link>
-        <Link to="/create-request" style={{ color: "white", marginRight: "10px" }}>Создать заявку</Link>
-        <Link to="/my-requests" style={{ color: "white", marginRight: "10px" }}>Мои заявки</Link>
-        <Link to="/profile" style={{ color: "white" }}>Профиль</Link>
-      </nav>
+function AppContent() {
+  const location = useLocation();
+  const isMyRequests = location.pathname === "/my-requests";
 
-      <div style={{ padding: "20px" }}>
+  return (
+    <>
+      {!isMyRequests && (
+        <nav
+          style={{
+            padding: "10px",
+            background: "#6E5BFA",
+            marginBottom: "20px",
+          }}
+        >
+          <Link to="/" style={{ color: "white", marginRight: "10px" }}>
+            Роль
+          </Link>
+          <Link
+            to="/register-user"
+            style={{ color: "white", marginRight: "10px" }}
+          >
+            Рег. юзер
+          </Link>
+          <Link
+            to="/register-master"
+            style={{ color: "white", marginRight: "10px" }}
+          >
+            Рег. мастер
+          </Link>
+          <Link to="/user-home" style={{ color: "white", marginRight: "10px" }}>
+            Главная юзер
+          </Link>
+          <Link
+            to="/master-home"
+            style={{ color: "white", marginRight: "10px" }}
+          >
+            Главная мастер
+          </Link>
+          <Link
+            to="/create-request"
+            style={{ color: "white", marginRight: "10px" }}
+          >
+            Создать заявку
+          </Link>
+          <Link
+            to="/my-requests"
+            style={{ color: "white", marginRight: "10px" }}
+          >
+            Мои заявки
+          </Link>
+          <Link to="/profile" style={{ color: "white" }}>
+            Профиль
+          </Link>
+        </nav>
+      )}
+
+      <div style={{ padding: isMyRequests ? "0" : "20px" }}>
         <Routes>
           <Route path="/" element={<RoleSelect />} />
           <Route path="/register-user" element={<RegisterUser />} />
@@ -39,6 +87,14 @@ function App() {
           <Route path="/profile" element={<Profile />} />
         </Routes>
       </div>
+    </>
+  );
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <AppContent />
     </BrowserRouter>
   );
 }
