@@ -5,8 +5,10 @@
   padding: 22px 20px 40px;
   color: #17172f;
   background:
-    radial-gradient(ellipse at 100% 0%, #e9e3ff 0%, transparent 35%),
-    radial-gradient(ellipse at 0% 60%, #f0edff 0%, transparent 35%), #f8f7ff;
+    radial-gradient(ellipse at 0% 0%, #B8D0F5 0%, transparent 55%),
+    radial-gradient(ellipse at 100% 45%, #D0DDF5 0%, transparent 50%),
+    radial-gradient(ellipse at 20% 100%, #C3D5F2 0%, transparent 55%),
+    #F7F8FA;
   font-family: "Manrope", "Inter", sans-serif;
   position: relative;
 }
@@ -165,10 +167,9 @@
 }
 
 .filter-button--active {
-  border-color: #5730e8;
-  background: #5730e8;
-  color: #ffffff;
-  box-shadow: 0 5px 15px rgba(87, 48, 232, 0.2);
+  background: #3A5FA8;
+  color: #FFFFFF;
+  border-color: #3A5FA8;
 }
 
 .requests-list {

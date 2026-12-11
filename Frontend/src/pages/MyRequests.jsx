@@ -1,5 +1,5 @@
 import { useState } from "react";
-import logo from "../assets/logo.webp";
+import logo from "../assets/logo.png";
 import "./MyRequests.css";
 
 function MyRequests() {
@@ -9,37 +9,37 @@ function MyRequests() {
   const requests = [
     {
       id: 1,
-      title: "Установка смесителя",
+      title: "Установка видеокамеры",
       address: "Москва, ул. Ленина, 12",
       date: "12.12.2026",
-      price: "1 500 – 2 000 ₽",
+      price: "15 000 – 20 000 ₽",
       status: "new",
       statusText: "Новая",
     },
     {
       id: 2,
-      title: "Ремонт розетки",
+      title: "Замена электронного дверного замка",
       address: "Москва, ул. Пушкина, 45",
       date: "10.12.2026",
-      price: "от 1 000 ₽",
+      price: "от 10 000 ₽",
       status: "accepted",
       statusText: "Принята",
     },
     {
       id: 3,
-      title: "Ремонт стиральной машины",
+      title: "Установка видеонаблюдения",
       address: "Москва, ул. Гагарина, 8",
       date: "05.12.2026",
-      price: "от 2 000 ₽",
+      price: "от 20 000 ₽",
       status: "completed",
       statusText: "Завершена",
     },
     {
       id: 4,
-      title: "Покраска стены",
+      title: "Монтаж системы видеонаблюдения",
       address: "Москва, ул. Мира, 20",
       date: "02.12.2026",
-      price: "от 3 000 ₽",
+      price: "от 10 000 ₽",
       status: "cancelled",
       statusText: "Отменена",
     },
@@ -72,7 +72,6 @@ function MyRequests() {
       <header className="requests-header">
         <div className="requests-brand">
           <img src={logo} alt="Логотип Перспектива" className="requests-logo" />
-          <span>Перспектива</span>
         </div>
 
         <button
@@ -134,7 +133,25 @@ function MyRequests() {
                 </div>
 
                 <h2 className="request-card__title">{request.title}</h2>
-
+                <div className="request-info">
+                  <svg viewBox="0 0 24 24" className="request-info__icon">
+                    <path
+                      d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                    />
+                    <circle
+                      cx="12"
+                      cy="9"
+                      r="2.5"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                    />
+                  </svg>
+                  <span>{request.address}</span>
+                </div>
                 <div className="request-info">
                   <svg viewBox="0 0 24 24" className="request-info__icon">
                     <path
