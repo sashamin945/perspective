@@ -1,0 +1,4 @@
+class Config:
+    DEBUG = True
+    PORT = 5000
+    CORS_ORIGINS = ["http://localhost:3000", "http://localhost:5173"]
