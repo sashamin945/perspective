@@ -1,3 +1,4 @@
+
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
 import RoleSelect from "./pages/RoleSelect";
@@ -6,8 +7,10 @@ import AdminRequests from "./pages/AdminRequests";
 import MasterHome from "./pages/MasterHome";
 import MasterRequests from "./pages/MasterRequests";
 import CreateRequest from "./pages/CreateRequest";
-import RegisterMaster from "./pages/RegisterMaster";
 import RequestCardMaster from "./pages/RequestCardMaster";
+import AdminLogin from "./pages/AdminLogin";
+import MasterLogin from "./pages/MasterLogin";
+import SetPassword from "./pages/SetPassword";
 import Profile from "./pages/Profile";
 
 function App() {
@@ -15,14 +18,23 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<RoleSelect />} />
+
         <Route path="/admin-home" element={<AdminHome />} />
         <Route path="/admin-requests" element={<AdminRequests />} />
+
         <Route path="/master-home" element={<MasterHome />} />
         <Route path="/master-requests" element={<MasterRequests />} />
+
         <Route path="/create-request" element={<CreateRequest />} />
-        <Route path="/register-master" element={<RegisterMaster />} />
         <Route path="/request-master/:id" element={<RequestCardMaster />} />
+
         <Route path="/profile" element={<Profile />} />
+
+        <Route path="/admin-login" element={<AdminLogin />} />
+        <Route path="/master-login" element={<MasterLogin />} />
+
+        <Route path="/set-password/:role" element={<SetPassword />} />
+
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>

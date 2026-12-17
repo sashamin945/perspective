@@ -1,18 +1,30 @@
 import { Link } from "react-router-dom";
+import adminIcon from "../assets/admin.svg";
+import masterIcon from "../assets/master.svg";
 import "./MobilePages.css";
 
 function RoleSelect() {
   return (
     <main className="mobile-page role-page">
-      <div className="role-mark">П</div>
-      <p className="eyebrow">ПЕРСПЕКТИВА</p>
-      <h1>Добро пожаловать</h1>
-      <p className="muted">Выберите роль для входа в приложение</p>
-      <div className="role-actions">
-        <Link className="primary-action" to="/admin-home">Я администратор</Link>
-        <Link className="secondary-action" to="/master-home">Я мастер</Link>
-      </div>
+      <section className="role-card">
+        <h1>Кто вы?</h1>
+
+        <div className="role-actions">
+          <Link className="role-option" to="/admin-login">
+            <img src={adminIcon} alt="" />
+            <span>Я админ</span>
+            <span className="role-arrow">›</span>
+          </Link>
+
+          <Link className="role-option" to="/master-login">
+            <img src={masterIcon} alt="" />
+            <span>Я мастер</span>
+            <span className="role-arrow">›</span>
+          </Link>
+        </div>
+      </section>
     </main>
   );
 }
+
 export default RoleSelect;

@@ -22,6 +22,9 @@
   min-height: calc(100dvh - 88px);
   padding: 21px 17px 26px;
   background: #fff;
+  border-radius: 0;
+  transform: none;
+  position: relative;
 }
 
 .mr-heading h1 {
@@ -235,7 +238,7 @@
 
 .mr-actions button {
   border: 0;
-  background: #3a5fa8;
+  background: #dd240f;
   color: #fff;
 }
 
@@ -287,4 +290,26 @@
 .master-home-bottom-nav a.selected,
 .mr-bottom-nav a.selected {
   color: #3e63a8;
+}
+@media (min-width: 768px) {
+  .master-requests-page {
+    max-width: none;
+    width: 100%;
+    margin: 0;
+    box-shadow: none;
+  }
+
+  .mr-content {
+    padding: 35px 5%;
+  }
+
+  .mr-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .mr-bottom-nav {
+    position: static;
+    width: 100%;
+  }
 }

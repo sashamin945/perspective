@@ -1,3 +1,4 @@
+
 import './Select.css';
 
 function Select({
@@ -9,10 +10,11 @@ function Select({
   disabled = false,
   error = false,
   fullWidth = true,
+  className = '',
   ...props
 }) {
   return (
-    <div className="ui-select-wrapper">
+    <div className={`ui-select-wrapper ${className}`}>
       {label && (
         <label className="ui-select-label">
           {label}

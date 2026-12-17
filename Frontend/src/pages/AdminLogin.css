@@ -1,0 +1,140 @@
+
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap");
+
+.admin-login-page {
+  --login-blue: #3e63a8;
+  --login-text: #292d35;
+
+  min-height: 100dvh;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: #fff;
+  color: var(--login-text);
+  font-family: "Manrope", Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+.admin-login-page *,
+.admin-login-page *::before,
+.admin-login-page *::after {
+  box-sizing: border-box;
+}
+
+
+.admin-login-header {
+  min-height: 88px;
+  width: 100%;
+  padding: 19px 17px 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--login-blue);
+  border-radius: 0 0 5px 5px;
+}
+
+.admin-login-logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.admin-login-logo img {
+  display: block;
+  width: 185px;
+  height: 65px;
+  object-fit: contain;
+  object-position: center;
+  filter: brightness(0) invert(1);
+}
+
+
+.admin-login-content {
+  width: 100%;
+  min-height: calc(100dvh - 88px);
+  padding: 21px 17px 40px;
+  background: #fff;
+}
+
+
+.admin-login-back {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: fit-content;
+  height: 32px;
+  margin: 0 0 20px;
+  color: var(--login-blue);
+  font-size: 38px;
+  line-height: 1;
+  font-weight: 400;
+  text-decoration: none;
+}
+
+
+.admin-login-card {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.admin-login-card h1 {
+  margin: 0 0 30px;
+  color: var(--login-blue);
+  font-size: 30px;
+  line-height: 1.2;
+  letter-spacing: -0.6px;
+  font-weight: 600;
+  text-align: center;
+}
+
+
+.admin-login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  text-align: left;
+}
+
+.admin-login-form .ui-input-wrapper {
+  width: 100%;
+  gap: 8px;
+}
+
+.admin-login-form .ui-input-label {
+  color: #555;
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.admin-login-form .ui-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: 10px;
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: 13px;
+}
+
+
+.admin-login-form .ui-button {
+  width: 100%;
+  min-height: 46px;
+  margin-top: 0;
+  border-radius: 10px;
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+}
+@media (min-width: 768px) {
+  .admin-login-content {
+    padding: 35px 5%;
+  }
+
+  .admin-login-card {
+    max-width: 480px;
+  }
+}

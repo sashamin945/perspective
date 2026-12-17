@@ -6,11 +6,14 @@ import addressIcon from "../assets/address.svg";
 import dateIcon from "../assets/data.svg";
 import mainIcon from "../assets/main.svg";
 import documentIcon from "../assets/Document.svg";
+import Button from "../components/Button";
+import Badge from "../components/Badge";
+import Select from "../components/Select";
 import "./MasterHome.css";
 
 const demoRequests = [
   {
-    id: 1,
+    id: 12,
     title: "Установка видеокамеры",
     description:
       "Нужно установить новые видеокамеры в колледже. Старые сняты, новые нужно подключить к системе.",
@@ -21,7 +24,7 @@ const demoRequests = [
     urgency: "Критическая",
   },
   {
-    id: 2,
+    id: 13,
     title: "Замена электронного дверного замка",
     description: "Требуется заменить электронный дверной замок.",
     address: "Москва, ул. Пушкина, 45",
@@ -31,7 +34,7 @@ const demoRequests = [
     urgency: "Срочная",
   },
   {
-    id: 3,
+    id: 14,
     title: "Монтаж системы видеонаблюдения",
     description: "Установка и настройка оборудования.",
     address: "Москва, ул. Мира, 20",
@@ -45,45 +48,49 @@ const demoRequests = [
 function MasterHome() {
   const [activeTab, setActiveTab] = useState("all");
   const [requests, setRequests] = useState(demoRequests);
-  const [newOrder, setNewOrder] = useState("Все");
-  const [urgency, setUrgency] = useState("Все");
-  const [dateOrder, setDateOrder] = useState("Сначала новые");
+  const [dateOrder, setDateOrder] = useState("");
+  const [urgency, setUrgency] = useState("");
+
+  const tabs = [
+    { id: "all", label: "Все" },
+    { id: "accepted", label: "Приняты" },
+    { id: "cancelled", label: "Отменённые" },
+  ];
 
   const visibleRequests = useMemo(() => {
     let result = requests.filter((request) => {
       const statusMatches =
-        activeTab === "all" ||
-        (activeTab === "new" && request.status === "new") ||
-        (activeTab === "accepted" && request.status === "accepted") ||
-        (activeTab === "cancelled" && request.status === "cancelled");
-
-      const newMatches =
-        newOrder === "Все" || request.status === "new";
+        activeTab === "all" || request.status === activeTab;
 
       const urgencyMatches =
-        urgency === "Все" || request.urgency === urgency;
+        !urgency || request.urgency === urgency;
 
-      return statusMatches && newMatches && urgencyMatches;
+      return statusMatches && urgencyMatches;
     });
 
     result = [...result].sort((a, b) => {
       const dateA = a.date.split(".").reverse().join("");
       const dateB = b.date.split(".").reverse().join("");
 
-      return dateOrder === "Сначала старые"
-        ? dateA.localeCompare(dateB)
-        : dateB.localeCompare(dateA);
+      if (dateOrder === "oldest") {
+        return dateA.localeCompare(dateB);
+      }
+
+      return dateB.localeCompare(dateA);
     });
 
     return result;
-  }, [requests, activeTab, dateOrder, newOrder, urgency]);
+  }, [requests, activeTab, dateOrder, urgency]);
 
-  const tabs = [
-    { id: "all", label: "Все" },
-    { id: "new", label: "Свободны" },
-    { id: "accepted", label: "Приняты" },
-    { id: "cancelled", label: "Отменённые" },
-  ];
+  const takeRequest = (id) => {
+    setRequests((prev) =>
+      prev.map((item) =>
+        item.id === id
+          ? { ...item, status: "accepted", statusText: "Принята" }
+          : item
+      )
+    );
+  };
 
   return (
     <main className="master-home-page">
@@ -97,11 +104,7 @@ function MasterHome() {
           <p>Все обращения к вам в одном месте</p>
         </div>
 
-        <div
-          className="master-home-tabs"
-          role="tablist"
-          aria-label="Статус заявок"
-        >
+        <div className="master-home-tabs" role="tablist" aria-label="Статус заявок">
           {tabs.map((tab) => (
             <button
               key={tab.id}
@@ -116,50 +119,42 @@ function MasterHome() {
           ))}
         </div>
 
-<div className="master-home-filters">
-  <label>
-    <span className="sr-only">Дата</span>
-    <select
-      value={dateOrder}
-      onChange={(event) => setDateOrder(event.target.value)}
-    >
-      <option value="Сначала новые">Дата</option>
-      <option value="Сначала старые">Сначала старые</option>
-    </select>
-  </label>
+        <div className="master-home-filters">
+          <Select
+            value={dateOrder}
+            onChange={(event) => setDateOrder(event.target.value)}
+            placeholder="Дата"
+            options={[
+              { value: "newest", label: "Сначала новые" },
+              { value: "oldest", label: "Сначала старые" },
+            ]}
+          />
 
-  <label>
-    <span className="sr-only">Новые</span>
-    <select
-      value={newOrder}
-      onChange={(event) => setNewOrder(event.target.value)}
-    >
-      <option value="Все">Новые</option>
-      <option value="Новые">Только новые</option>
-    </select>
-  </label>
-
-  <label>
-    <span className="sr-only">Срочность</span>
-    <select
-      value={urgency}
-      onChange={(event) => setUrgency(event.target.value)}
-    >
-      <option value="Все">Срочность</option>
-      <option value="Критическая">Критическая</option>
-      <option value="Срочная">Срочная</option>
-      <option value="Обычная">Обычная</option>
-    </select>
-  </label>
-</div>
+          <Select
+            value={urgency}
+            onChange={(event) => setUrgency(event.target.value)}
+            placeholder="Срочность"
+            options={[
+              { value: "Критическая", label: "Критическая" },
+              { value: "Срочная", label: "Срочная" },
+              { value: "Обычная", label: "Обычная" },
+            ]}
+          />
+        </div>
 
         <div className="master-home-list">
-          {visibleRequests.length ? (
+          {visibleRequests.length > 0 ? (
             visibleRequests.map((request) => (
               <article className="master-request-card" key={request.id}>
-                <span className={`master-request-status ${request.status}`}>
-                  {request.statusText}
-                </span>
+                <div className="master-request-top">
+                  <Badge
+                    status={request.status}
+                    size="small"
+                  >
+                    {request.statusText}
+                  </Badge>
+                  <span className="master-request-number">№{request.id}</span>
+                </div>
 
                 <h2>{request.title}</h2>
 
@@ -180,34 +175,25 @@ function MasterHome() {
                   </span>
                 </div>
 
-                {request.status === "new" && (
-                  <button
-                    className="master-request-take"
-                    type="button"
-                    onClick={() => {
-                      setRequests((prev) =>
-                        prev.map((item) =>
-                          item.id === request.id
-                            ? {
-                                ...item,
-                                status: "accepted",
-                                statusText: "Принята",
-                              }
-                            : item,
-                        ),
-                      );
-                    }}
-                  >
-                    Взять в работу
-                  </button>
-                )}
+                <div className="master-request-actions">
+                  {request.status === "new" && (
+                    <Button
+                      variant="primary"
+                      size="small"
+                      fullWidth
+                      onClick={() => takeRequest(request.id)}
+                    >
+                      Взять в работу
+                    </Button>
+                  )}
 
-                <Link
-                  className="master-request-contact"
-                  to={`/request-master/${request.id}`}
-                >
-                  Связаться с админом
-                </Link>
+                  <Link
+                    className="master-request-contact"
+                    to={`/request-master/${request.id}`}
+                  >
+                    Связаться с админом
+                  </Link>
+                </div>
               </article>
             ))
           ) : (
