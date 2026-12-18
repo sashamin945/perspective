@@ -1,0 +1,500 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap");
+
+.admin-home {
+  --admin-blue: #3e63a8;
+  --admin-text: #292d35;
+
+  min-height: 100dvh;
+  width: 100%;
+  padding: 0 0 calc(75px + env(safe-area-inset-bottom));
+  margin: 0;
+  background: #fff;
+  color: var(--admin-text);
+  font-family: "Inter", Arial, sans-serif;
+}
+
+.admin-home *,
+.admin-home *::before,
+.admin-home *::after {
+  box-sizing: border-box;
+}
+
+.admin-home-header {
+  min-height: 88px;
+  width: 100%;
+  padding: 19px 17px 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #3e63a8;
+  border-radius: 0 0 5px 5px;
+}
+
+.admin-home-header a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.admin-home-logo {
+  width: 185px;
+  height: 65px;
+  object-fit: contain;
+}
+
+/* Основной блок */
+
+.admin-home-content {
+  width: 100%;
+  min-height: calc(100dvh - 88px);
+  padding: 21px 17px 26px;
+  background: #fff;
+}
+
+/* Заголовок */
+
+.admin-home-heading h1 {
+  margin: 0;
+  color: #3e63a8;
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: 30px;
+  line-height: 1.2;
+  letter-spacing: -0.6px;
+  font-weight: 700;
+  text-align: left;
+}
+
+.admin-home-heading p {
+  margin: 9px 0 20px;
+  color: #929292;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.admin-filters-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  margin-bottom: 14px;
+}
+
+.admin-filters-row button,
+.admin-filters-row select,
+.admin-date-filter {
+  min-width: 0;
+  height: 38px;
+  border: 1px solid #d6d6d6;
+  border-radius: 22px;
+  background: #fff;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.admin-filters-row button {
+  padding: 5px 8px;
+  color: #929292;
+  white-space: nowrap;
+  text-align: center;
+  cursor: pointer;
+}
+
+.admin-filters-row button:first-child {
+  flex: 0.8;
+}
+
+.admin-filters-row button:nth-child(2) {
+  flex: 1.15;
+}
+
+.admin-filters-row button.active {
+  background: #3e63a8;
+  border-color: #3e63a8;
+  color: #fff;
+}
+
+.admin-date-filter {
+  position: relative;
+  display: flex;
+  flex: 0.95;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 5px 8px;
+  color: #292d35;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.admin-date-filter input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.admin-filters-row select {
+  flex: 1.3;
+  padding: 5px 7px;
+  color: #292d35;
+  text-align: left;
+  outline: none;
+  cursor: pointer;
+}
+
+/* Плашки срочности */
+
+.admin-urgency-row {
+  margin-bottom: 9px;
+}
+
+.admin-urgency {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 11px;
+  line-height: 1.2;
+  font-weight: 600;
+}
+
+.admin-urgency.high {
+  background: #ffe8e8;
+  color: #c93636;
+}
+
+.admin-urgency.medium {
+  background: #fff4d2;
+  color: #9c7411;
+}
+
+.admin-urgency.low {
+  background: #e8f1e9;
+  color: #438653;
+}
+
+/* Выравнивание текста */
+
+.admin-home-content {
+  text-align: left;
+}
+
+.admin-request-card {
+  text-align: left;
+}
+
+.admin-request-info,
+.admin-customer-info,
+.admin-customer-info p {
+  text-align: left;
+}
+
+
+/* Добавить заявку */
+
+.admin-add-request {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 40px;
+  margin-bottom: 14px;
+  padding: 9px 12px;
+  border: 1px solid #3e63a8;
+  border-radius: 10px;
+  background: #3e63a8;
+  color: #fff;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.admin-add-request span {
+  margin-right: 6px;
+  font-size: 17px;
+}
+
+/* Карточки */
+
+.admin-request-list {
+  display: grid;
+  gap: 12px;
+}
+
+.admin-request-card {
+  min-width: 0;
+  padding: 15px;
+  background: #fff;
+  border: 1px solid #e7eaf0;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px #202c4208;
+}
+
+.admin-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 9px;
+}
+
+.admin-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 9px;
+  border-radius: 20px;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 11px;
+  line-height: 1.2;
+  font-weight: 600;
+}
+
+.admin-status.new {
+  background: #fff4d2;
+  color: #9c7411;
+}
+
+.admin-status.working {
+  background: #eaf0fb;
+  color: #4969a7;
+}
+
+.admin-status.completed {
+  background: #e8f1e9;
+  color: #438653;
+}
+
+.admin-status.cancelled {
+  background: #ffe8e8;
+  color: #c93636;
+}
+.admin-status.free {
+  background: #e8f1e9;
+  color: #438653;
+}
+.admin-card-top small {
+  color: #a0a7b2;
+  font-size: 11px;
+}
+
+.admin-master-name {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 10px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #eaf0fb;
+  color: #3e63a8;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.admin-request-card h2 {
+  margin: 0 0 6px;
+  color: #2a2f37;
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.admin-request-description {
+  margin: 0 0 12px;
+  color: #2a2f37;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Адрес и дата */
+
+.admin-request-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  color: #929292;
+  font-size: 12px;
+  text-align: left;
+}
+
+.admin-request-info span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-align: left;
+}
+
+.admin-request-info img {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 15px;
+  object-fit: contain;
+}
+
+/* Заказчик */
+
+.admin-customer-info {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px solid #e7eaf0;
+  border-radius: 12px;
+  color: #000;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.admin-customer-info p {
+  margin: 0 0 4px;
+  color: #000;
+  text-align: left;
+}
+
+.admin-customer-info p:last-child {
+  margin-bottom: 0;
+}
+
+/* Кнопки */
+
+.admin-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.admin-action-button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 9px 7px;
+  border: 0;
+  border-radius: 10px;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-action-button.assign {
+  border: 1px solid #dce5f5;
+  background: #fff;
+  color: #3a5fa8;
+}
+
+.admin-action-button.delete {
+  background: #820E01B2;
+  color: #fff;
+}
+
+.admin-completed-label {
+  display: flex;
+  align-items: center;
+  color: #438653;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.admin-empty-message {
+  padding: 25px 15px;
+  color: #929292;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* Нижняя навигация */
+
+.admin-bottom-nav {
+  position: fixed;
+  z-index: 10;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: calc(62px + env(safe-area-inset-bottom));
+  padding: 7px 12px env(safe-area-inset-bottom);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  border-top: 1px solid #dedede;
+  background: #fff;
+}
+
+.admin-bottom-nav a {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 5px 8px;
+  color: #999;
+  text-decoration: none;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.admin-bottom-nav img {
+  width: 21px;
+  height: 21px;
+  object-fit: contain;
+}
+
+.admin-bottom-nav a.selected {
+  color: #3e63a8;
+}
+
+/* Ноутбук */
+
+@media (min-width: 768px) {
+  .admin-home {
+    width: 100%;
+    margin: 0;
+  }
+
+  .admin-home-content {
+    padding: 35px 5%;
+  }
+
+  .admin-request-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .admin-bottom-nav {
+    position: static;
+    width: 100%;
+  }
+}
+
+
+@media (max-width: 360px) {
+  .admin-home-heading h1 {
+    font-size: 27px;
+  }
+
+  .admin-filters-row {
+    gap: 4px;
+  }
+
+  .admin-filters-row button,
+  .admin-filters-row select,
+  .admin-date-filter {
+    font-size: 11px;
+    padding-left: 5px;
+    padding-right: 5px;
+  }
+
+  .admin-card-actions {
+    flex-direction: column;
+  }
+
+  .admin-action-button {
+    width: 100%;
+  }
+}

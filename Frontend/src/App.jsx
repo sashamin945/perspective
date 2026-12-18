@@ -1,4 +1,3 @@
-
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
 import RoleSelect from "./pages/RoleSelect";
@@ -11,6 +10,7 @@ import RequestCardMaster from "./pages/RequestCardMaster";
 import AdminLogin from "./pages/AdminLogin";
 import MasterLogin from "./pages/MasterLogin";
 import SetPassword from "./pages/SetPassword";
+import RepositoryAdmin from "./pages/RepositoryAdmin";
 import Profile from "./pages/Profile";
 
 function App() {
@@ -20,6 +20,7 @@ function App() {
         <Route path="/" element={<RoleSelect />} />
 
         <Route path="/admin-home" element={<AdminHome />} />
+        <Route path="/admin-storage" element={<RepositoryAdmin />} />
         <Route path="/admin-requests" element={<AdminRequests />} />
 
         <Route path="/master-home" element={<MasterHome />} />
