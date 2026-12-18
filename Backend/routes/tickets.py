@@ -24,14 +24,9 @@ def create():
 def list_all():
     user = request.current_user
     all_tickets = get_all_tickets()
-
     if user["role"] == "admin":
         return jsonify(all_tickets), 200
-
-    my_tickets = [
-        t for t in all_tickets
-        if t.get("master_id") == user.get("master_id")
-    ]
+    my_tickets = [t for t in all_tickets if t.get("master_id") == user.get("master_id")]
     return jsonify(my_tickets), 200
 
 
@@ -42,10 +37,8 @@ def get_one(ticket_id):
     ticket = get_ticket_with_master(ticket_id)
     if not ticket:
         return jsonify({"error": "Ticket not found"}), 404
-
     if user["role"] == "master" and ticket.get("master_id") != user.get("master_id"):
         return jsonify({"error": "Access denied"}), 403
-
     return jsonify(ticket), 200
 
 
@@ -76,7 +69,7 @@ def assign(ticket_id):
         if "not found" in error.lower() and "ticket" in error.lower():
             return jsonify({"error": error}), 404
         return jsonify({"error": error}), 422
-    return jsonify(get_ticket_with_master(ticket_id)), 200
+    return jsonify(ticket), 200
 
 
 @tickets_bp.route('/<int:ticket_id>/respond', methods=['POST'])
@@ -85,13 +78,11 @@ def assign(ticket_id):
 def respond(ticket_id):
     user = request.current_user
     master_id = user.get("master_id")
-
     if not master_id:
         return jsonify({"error": "User is not linked to a master profile"}), 403
-
     ticket, error = respond_to_ticket(ticket_id, master_id)
     if error:
         if "not found" in error.lower() and "ticket" in error.lower():
             return jsonify({"error": error}), 404
         return jsonify({"error": error}), 422
-    return jsonify(get_ticket_with_master(ticket_id)), 200
+    return jsonify(ticket), 200

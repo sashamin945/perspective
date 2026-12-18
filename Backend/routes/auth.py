@@ -1,13 +1,7 @@
 from flask import Blueprint, jsonify, request, current_app
 from models import (
-    seed_users,
-    verify_temporary_credentials,
-    set_permanent_password,
-    verify_login,
-    create_token,
-    create_activation_token,
-    decode_token,
-    get_user,
+    seed_users, verify_temporary_credentials, set_permanent_password,
+    verify_login, create_token, create_activation_token, decode_token,
 )
 
 auth_bp = Blueprint('auth', __name__, url_prefix='/api/auth')
@@ -28,7 +22,6 @@ def verify_temporary():
 
     if not login or not temp_password or not role:
         return jsonify({"error": "login, temp_password and role are required"}), 400
-
     if role not in ["admin", "master"]:
         return jsonify({"error": "Invalid role"}), 400
 
@@ -36,9 +29,7 @@ def verify_temporary():
     if error:
         return jsonify({"error": error}), 401
 
-    activation_token = create_activation_token(
-        user, current_app.config["JWT_SECRET"]
-    )
+    activation_token = create_activation_token(user, current_app.config["JWT_SECRET"])
 
     return jsonify({
         "activation_token": activation_token,
@@ -71,11 +62,7 @@ def set_password():
     if error:
         return jsonify({"error": error}), 422
 
-    token = create_token(
-        user,
-        current_app.config["JWT_SECRET"],
-        current_app.config["JWT_EXPIRATION_HOURS"],
-    )
+    token = create_token(user, current_app.config["JWT_SECRET"], current_app.config["JWT_EXPIRATION_HOURS"])
 
     return jsonify({
         "token": token,
@@ -103,11 +90,7 @@ def login():
     if error:
         return jsonify({"error": error}), 401
 
-    token = create_token(
-        user,
-        current_app.config["JWT_SECRET"],
-        current_app.config["JWT_EXPIRATION_HOURS"],
-    )
+    token = create_token(user, current_app.config["JWT_SECRET"], current_app.config["JWT_EXPIRATION_HOURS"])
 
     return jsonify({
         "token": token,
