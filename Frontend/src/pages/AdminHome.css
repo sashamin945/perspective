@@ -42,7 +42,6 @@
   object-fit: contain;
 }
 
-/* Основной блок */
 
 .admin-home-content {
   width: 100%;
@@ -51,7 +50,6 @@
   background: #fff;
 }
 
-/* Заголовок */
 
 .admin-home-heading h1 {
   margin: 0;
@@ -145,7 +143,6 @@
   cursor: pointer;
 }
 
-/* Плашки срочности */
 
 .admin-urgency-row {
   margin-bottom: 9px;
@@ -177,7 +174,6 @@
   color: #438653;
 }
 
-/* Выравнивание текста */
 
 .admin-home-content {
   text-align: left;
@@ -194,7 +190,6 @@
 }
 
 
-/* Добавить заявку */
 
 .admin-add-request {
   display: flex;
@@ -218,8 +213,6 @@
   margin-right: 6px;
   font-size: 17px;
 }
-
-/* Карточки */
 
 .admin-request-list {
   display: grid;
@@ -308,7 +301,6 @@
   line-height: 1.5;
 }
 
-/* Адрес и дата */
 
 .admin-request-info {
   display: flex;
@@ -358,7 +350,6 @@
   margin-bottom: 0;
 }
 
-/* Кнопки */
 
 .admin-card-actions {
   display: flex;

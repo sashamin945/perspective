@@ -20,7 +20,6 @@
   box-sizing: border-box;
 }
 
-/* Шапка */
 
 .master-home-header {
   min-height: 88px;
@@ -41,7 +40,6 @@
   object-position: center;
 }
 
-/* Основная область */
 
 .master-home-panel {
   position: relative;
@@ -68,7 +66,6 @@
   text-align: left;
 }
 
-/* Вкладки */
 
 .master-home-tabs {
   display: flex;
@@ -105,7 +102,6 @@
   color: #fff;
 }
 
-/* Фильтры UI Kit */
 
 .master-home-filters {
   display: flex;
@@ -138,7 +134,6 @@
   border-color: var(--master-blue);
 }
 
-/* Карточки заявок */
 
 .master-home-list {
   display: grid;
@@ -213,7 +208,6 @@
   flex: 0 0 16px;
 }
 
-/* Кнопки */
 
 .master-request-actions {
   display: flex;
@@ -264,7 +258,6 @@
   font-size: 13px;
 }
 
-/* Нижняя навигация */
 
 .master-home-bottom-nav {
   position: fixed;
@@ -304,7 +297,6 @@
   color: var(--master-blue);
 }
 
-/* Адаптация */
 
 @media (max-width: 360px) {
   .master-home-heading h1 {
