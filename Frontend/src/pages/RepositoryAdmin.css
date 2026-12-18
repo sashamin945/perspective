@@ -1,0 +1,353 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap");
+
+.repository-page {
+  --repository-blue: #3e63a8;
+  width: 100%;
+  max-width: 390px;
+  min-height: 100dvh;
+  position: relative;
+  margin: 0 auto;
+  padding: 0 0 calc(70px + env(safe-area-inset-bottom));
+  overflow: hidden;
+  background: #fff;
+  color: #242832;
+  font-family: "Inter", Arial, sans-serif;
+  text-align: left;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.035);
+}
+.repository-page *,
+.repository-page *::before,
+.repository-page *::after {
+  box-sizing: border-box;
+}
+
+.repository-header {
+  min-height: 88px;
+  width: 100%;
+  padding: 19px 17px 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #3e63a8;
+  border-radius: 0 0 5px 5px;
+}
+
+.repository-header a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.repository-logo {
+  width: 185px;
+  height: 65px;
+  object-fit: contain;
+}
+.repository-content {
+  padding: 20px 15px 28px;
+}
+.repository-title {
+  margin: 0 0 26px;
+  color: #4a6387;
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: 27px;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  text-align: center;
+}
+.repository-search {
+  display: block;
+  width: calc(100% - 24px);
+  height: 38px;
+  margin: 0 auto 13px;
+}
+.repository-search input {
+  width: 100%;
+  height: 100%;
+  padding: 0 14px;
+  border: 1px solid #d5d5d5;
+  border-radius: 22px;
+  outline: none;
+  background: #fff;
+  color: #292d35;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 12px;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.025);
+}
+.repository-search input::placeholder {
+  color: #999;
+  opacity: 1;
+}
+.repository-search input:focus,
+.repository-form input:focus {
+  border-color: var(--repository-blue);
+  box-shadow: 0 0 0 3px rgba(62, 99, 168, 0.12);
+}
+.repository-add-button {
+  width: calc(100% - 24px);
+  min-height: 39px;
+  margin: 0 auto;
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--repository-blue);
+  color: #fff;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    transform 0.15s ease;
+}
+.repository-add-button:active {
+  background: #304f8c;
+  transform: scale(0.99);
+}
+.repository-add-button span {
+  font-size: 18px;
+  line-height: 1;
+}
+.repository-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 20px 0 0;
+}
+.repository-item {
+  min-height: 109px;
+  padding: 12px 14px 11px 18px;
+  border: 1px solid #d9d9d9;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.035);
+}
+.repository-item-main {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.repository-item-details {
+  min-width: 0;
+  flex: 1;
+}
+.repository-item-details h2 {
+  margin: 0 0 4px;
+  color: #202126;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.35;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.repository-item-details p {
+  margin: 0;
+  color: #929292;
+  font-size: 13px;
+  line-height: 1.4;
+  letter-spacing: 0.2px;
+}
+.repository-item-stock {
+  min-width: 88px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  text-align: right;
+}
+.repository-item-stock strong {
+  color: #202126;
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.repository-item-stock span {
+  color: #a0a0a0;
+  font-size: 10px;
+  line-height: 1.3;
+}
+.repository-item-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 9px;
+  margin-top: 17px;
+}
+.repository-item-actions button {
+  min-width: 76px;
+  min-height: 25px;
+  padding: 4px 11px;
+  border-radius: 14px;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 10px;
+  line-height: 1.2;
+  cursor: pointer;
+}
+.repository-edit-button {
+  border: 1px solid #bcbcbc;
+  background: #fff;
+  color: #929292;
+}
+.repository-delete-button {
+  border: 1px solid #a76660;
+  background: #a76660;
+  color: #fff;
+}
+.repository-item-actions button:active {
+  transform: scale(0.97);
+}
+.repository-empty {
+  padding: 24px 12px;
+  color: #8d929a;
+  font-size: 13px;
+  text-align: center;
+}
+.repository-bottom-nav {
+  position: fixed;
+  z-index: 10;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: calc(62px + env(safe-area-inset-bottom));
+  padding: 7px 12px env(safe-area-inset-bottom);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  border-top: 1px solid #dedede;
+  background: #fff;
+}
+
+.repository-bottom-nav a {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 5px 8px;
+  color: #999;
+  text-decoration: none;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.repository-bottom-nav img {
+  width: 21px;
+  height: 21px;
+  object-fit: contain;
+}
+
+.repository-bottom-nav a.selected {
+  color: #3e63a8;
+}
+
+.repository-nav-link.active {
+  color: #344e79;
+}
+.repository-nav-link.active img {
+  filter: brightness(0) saturate(100%) invert(29%) sepia(18%) saturate(1576%)
+    hue-rotate(179deg) brightness(91%) contrast(88%);
+  opacity: 1;
+}
+.repository-modal-backdrop {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(22, 30, 45, 0.42);
+}
+.repository-modal {
+  width: min(100%, 390px);
+  padding: 22px 18px calc(20px + env(safe-area-inset-bottom));
+  border-radius: 20px 20px 14px 14px;
+  background: #fff;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+}
+.repository-modal-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+.repository-modal-heading h2 {
+  margin: 0;
+  color: #354f7b;
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+}
+.repository-modal-close {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: #f1f3f6;
+  color: #687080;
+  font-size: 23px;
+  line-height: 1;
+  cursor: pointer;
+}
+.repository-form {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+.repository-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #555d6b;
+  font-size: 12px;
+  font-weight: 600;
+}
+.repository-form input {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid #d8dce3;
+  border-radius: 10px;
+  outline: none;
+  background: #fff;
+  color: #242832;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 14px;
+}
+.repository-save-button {
+  width: 100%;
+  margin-top: 5px;
+  min-height: 44px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+@media (max-width: 360px) {
+  .repository-content {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+  .repository-item {
+    padding-left: 13px;
+    padding-right: 11px;
+  }
+  .repository-item-actions button {
+    min-width: 70px;
+  }
+}
