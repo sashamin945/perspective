@@ -1,5 +1,5 @@
-
 @import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
 
 .master-home-page {
   --master-blue: #3e63a8;
@@ -46,6 +46,7 @@
   min-height: calc(100dvh - 88px);
   padding: 21px 17px 26px;
   background: #fff;
+  text-align: left;
 }
 
 .master-home-heading h1 {
@@ -67,109 +68,281 @@
 }
 
 
+.master-home-filters {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+  margin: 0 0 24px;
+}
+
 .master-home-tabs {
   display: flex;
   align-items: center;
-  gap: 7px;
-  margin-bottom: 10px;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.master-home-tabs::-webkit-scrollbar {
-  display: none;
+  flex: 0 0 auto;
+  min-width: 0;
+  gap: 6px;
+  margin: 0;
 }
 
 .master-home-tabs button {
-  min-height: 29px;
+  height: 38px;
   flex: 0 0 auto;
   padding: 5px 12px;
-  border: 1px solid #dedede;
-  border-radius: 20px;
+  border: 1px solid #d6d6d6;
+  border-radius: 24px;
   background: #fff;
   color: #929292;
-  font-family: inherit;
-  font-size: 13px;
-  line-height: 1;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  text-align: center;
+  cursor: pointer;
+}
+
+.master-home-tabs button.is-active {
+  background: #3e63a8;
+  border-color: #3e63a8;
+  color: #fff;
+}
+
+
+.master-date-filter {
+  position: relative;
+  display: flex;
+  flex: 1 1 65px;
+  align-items: center;
+  justify-content: center;
+  min-width: 55px;
+  height: 38px;
+  padding: 5px 8px;
+  border: 1px solid #d6d6d6;
+  border-radius: 24px;
+  background: #fff;
+  color: #292d35;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  color-scheme: light;
+}
+
+.master-date-filter input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+
+.master-urgency-control {
+  position: relative;
+  flex: 1 1 105px;
+  min-width: 95px;
+  z-index: 20;
+}
+
+.master-urgency-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  width: 100%;
+  height: 38px;
+  padding: 5px 9px;
+  border: 1px solid #d6d6d6;
+  border-radius: 24px;
+  background: #fff;
+  color: #292d35;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 12px;
   font-weight: 500;
   white-space: nowrap;
   cursor: pointer;
 }
 
-.master-home-tabs button.is-active {
-  border-color: var(--master-blue);
-  background: var(--master-blue);
-  color: #fff;
+.master-urgency-trigger:focus {
+  outline: none;
+  border-color: #3e63a8;
 }
 
+.master-urgency-arrow {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-right: 1.5px solid #292d35;
+  border-bottom: 1.5px solid #292d35;
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform 0.2s;
+}
 
-.master-home-filters {
+.master-urgency-arrow.open {
+  transform: rotate(225deg) translate(-2px, -1px);
+}
+
+.master-urgency-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  width: 145px;
+  padding: 5px;
+  border: 1px solid #e1e1e1;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow: hidden;
+}
+
+.master-urgency-menu button {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin: 0 0 24px;
+  width: 100%;
+  min-height: 34px;
+  padding: 7px 10px;
+  border: none;
+  border-radius: 8px;
+  background: #fff;
+  color: #292d35;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
 }
 
-.master-home-filters .ui-select-wrapper {
-  flex: 0 1 auto;
-  min-width: 0;
-}
-
-.master-home-filters .ui-select {
-  min-height: 29px;
-  width: auto;
-  max-width: 150px;
-  padding: 4px 25px 4px 10px;
-  border: 1px solid #dedede;
-  border-radius: 18px;
-  background-color: #fff;
-  color: #555;
-  font-family: "Manrope", Arial, sans-serif;
-  font-size: 11px;
-  line-height: 1.2;
-}
-
-.master-home-filters .ui-select:hover,
-.master-home-filters .ui-select:focus {
-  border-color: var(--master-blue);
+.master-urgency-menu button:hover,
+.master-urgency-menu button.active {
+  background: #edf2fc;
+  color: #3e63a8;
 }
 
 
 .master-home-list {
-  display: grid;
-  gap: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  text-align: left;
 }
 
+
 .master-request-card {
-  padding: 10px 9px 11px;
-  border: 1px solid #dedede;
-  border-radius: 16px;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid #e8e8e8;
+  border-radius: 14px;
   background: #fff;
-  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
   text-align: left;
 }
 
 .master-request-top {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
+  width: 100%;
   min-height: 25px;
-  margin-bottom: 9px;
+  margin-bottom: 12px;
 }
 
-.master-request-top .ui-badge {
+.master-request-badges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.master-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   padding: 4px 11px;
   border-radius: 20px;
   font-family: "Manrope", Arial, sans-serif;
   font-size: 10px;
-  line-height: 1;
-  font-weight: 500;
+  line-height: 1.3;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.master-status.new {
+  background: #FFE66D;
+  color: #806900;
+}
+
+.master-status.free {
+  background: #D9F5E3;
+  color: #247342;
+}
+
+.master-status.working {
+  background: #DCE7FF;
+  color: #315A9B;
+}
+
+.master-status.completed {
+  background: #D9F5E3;
+  color: #247342;
+}
+
+.master-status.cancelled {
+  background: #FFD6D6;
+  color: #C93636;
 }
 
 .master-request-number {
+  flex-shrink: 0;
+  padding-top: 4px;
   color: #929292;
   font-size: 11px;
 }
+
+
+.master-urgency-row {
+  display: flex;
+  align-items: center;
+  margin: 0 0 10px;
+}
+
+.master-urgency {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 11px;
+  border-radius: 20px;
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: 10px;
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+.master-urgency.high {
+  background: #FFD6D6;
+  color: #C93636;
+}
+
+.master-urgency.medium {
+  background: #FFE66D;
+  color: #806900;
+}
+
+.master-urgency.low {
+  background: #D9F5E3;
+  color: #247342;
+}
+
 
 .master-request-card h2 {
   margin: 0 0 5px;
@@ -177,6 +350,7 @@
   font-size: 15px;
   line-height: 1.35;
   font-weight: 600;
+  text-align: left;
 }
 
 .master-request-description {
@@ -184,7 +358,9 @@
   color: #555;
   font-size: 11px;
   line-height: 1.45;
+  text-align: left;
 }
+
 
 .master-request-meta {
   display: grid;
@@ -193,6 +369,7 @@
   color: #929292;
   font-size: 11px;
   line-height: 1.4;
+  text-align: left;
 }
 
 .master-request-meta span {
@@ -213,9 +390,11 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
+  width: 100%;
 }
 
 .master-request-actions .ui-button {
+  width: 100%;
   min-height: 36px;
   padding: 7px 12px;
   border-radius: 20px;
@@ -247,7 +426,6 @@
   color: var(--master-blue);
 }
 
-/* Пустой список */
 
 .master-home-empty {
   padding: 28px 12px;
@@ -298,20 +476,38 @@
 }
 
 
-@media (max-width: 360px) {
-  .master-home-heading h1 {
-    font-size: 28px;
-  }
-
+@media (max-width: 380px) {
   .master-home-filters {
-    gap: 6px;
+    gap: 4px;
   }
 
-  .master-home-filters .ui-select {
-    max-width: 135px;
-    font-size: 10px;
+  .master-home-tabs {
+    gap: 4px;
+  }
+
+  .master-home-tabs button {
+    padding: 5px 8px;
+    font-size: 11px;
+  }
+
+  .master-date-filter {
+    flex: 1 1 60px;
+    min-width: 55px;
+    padding: 5px 4px;
+    font-size: 11px;
+  }
+
+  .master-urgency-control {
+    flex: 1 1 100px;
+    min-width: 95px;
+  }
+
+  .master-urgency-trigger {
+    padding: 5px 6px;
+    font-size: 11px;
   }
 }
+
 
 @media (min-width: 768px) {
   .master-home-page {
@@ -325,6 +521,7 @@
   }
 
   .master-home-list {
+    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
   }

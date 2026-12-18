@@ -1,4 +1,5 @@
-import { useState } from "react";
+
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import logo from "../assets/logo.svg";
 import mainIcon from "../assets/main.svg";
@@ -74,11 +75,42 @@ const isNewRequest = (request) => {
   return request.createdAt === getToday();
 };
 
+const urgencyOptions = [
+  { value: "all", label: "Срочность" },
+  { value: "Высокая", label: "Высокая" },
+  { value: "Средняя", label: "Средняя" },
+  { value: "Низкая", label: "Низкая" },
+];
+
 function AdminHome() {
   const [requests, setRequests] = useState(initialRequests);
   const [activeTab, setActiveTab] = useState("all");
   const [dateFilter, setDateFilter] = useState("");
   const [urgencyFilter, setUrgencyFilter] = useState("all");
+  const [isUrgencyOpen, setIsUrgencyOpen] = useState(false);
+
+  const selectedUrgency =
+    urgencyOptions.find((option) => option.value === urgencyFilter)?.label ||
+    "Срочность";
+
+  useEffect(() => {
+    const closeMenu = (event) => {
+      if (!event.target.closest(".admin-urgency-control")) {
+        setIsUrgencyOpen(false);
+      }
+    };
+
+    document.addEventListener("click", closeMenu);
+
+    return () => {
+      document.removeEventListener("click", closeMenu);
+    };
+  }, []);
+
+  const chooseUrgency = (value) => {
+    setUrgencyFilter(value);
+    setIsUrgencyOpen(false);
+  };
 
   const filteredRequests = requests
     .filter((request) => {
@@ -142,21 +174,23 @@ function AdminHome() {
         </div>
 
         <div className="admin-filters-row">
-          <button
-            type="button"
-            className={activeTab === "all" ? "active" : ""}
-            onClick={() => setActiveTab("all")}
-          >
-            Все
-          </button>
+          <div className="admin-home-tabs">
+            <button
+              type="button"
+              className={activeTab === "all" ? "is-active" : ""}
+              onClick={() => setActiveTab("all")}
+            >
+              Все
+            </button>
 
-          <button
-            type="button"
-            className={activeTab === "free" ? "active" : ""}
-            onClick={() => setActiveTab(activeTab === "free" ? "all" : "free")}
-          >
-            Свободные
-          </button>
+            <button
+              type="button"
+              className={activeTab === "free" ? "is-active" : ""}
+              onClick={() => setActiveTab(activeTab === "free" ? "all" : "free")}
+            >
+              Свободные
+            </button>
+          </div>
 
           <label className="admin-date-filter">
             <span>
@@ -173,16 +207,41 @@ function AdminHome() {
             />
           </label>
 
-          <select
-            value={urgencyFilter}
-            onChange={(event) => setUrgencyFilter(event.target.value)}
-            aria-label="Фильтр по срочности"
-          >
-            <option value="all">Срочность</option>
-            <option value="Высокая">Высокая</option>
-            <option value="Средняя">Средняя</option>
-            <option value="Низкая">Низкая</option>
-          </select>
+          <div className="admin-urgency-control">
+            <button
+              type="button"
+              className={`admin-urgency-trigger ${
+                urgencyFilter !== "all" ? "selected" : ""
+              }`}
+              onClick={() => setIsUrgencyOpen((open) => !open)}
+              aria-expanded={isUrgencyOpen}
+              aria-haspopup="listbox"
+            >
+              <span>{selectedUrgency}</span>
+              <span
+                className={`admin-urgency-arrow ${
+                  isUrgencyOpen ? "open" : ""
+                }`}
+              />
+            </button>
+
+            {isUrgencyOpen && (
+              <div className="admin-urgency-menu" role="listbox">
+                {urgencyOptions.map((option) => (
+                  <button
+                    key={option.value}
+                    type="button"
+                    role="option"
+                    aria-selected={urgencyFilter === option.value}
+                    className={urgencyFilter === option.value ? "active" : ""}
+                    onClick={() => chooseUrgency(option.value)}
+                  >
+                    {option.label}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
 
         <Link className="admin-add-request" to="/create-request">
