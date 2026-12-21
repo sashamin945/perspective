@@ -128,7 +128,7 @@ function RepositoryMaster() {
               >
                 <div className="repository-master-item-info">
                   <h2>{item.name}</h2>
-                  <p>{item.article}</p>
+                  <p>Арт: {item.article}</p>
                 </div>
 
                 <div className="repository-master-stock">

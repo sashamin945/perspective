@@ -89,7 +89,7 @@ function RepositoryAdmin() {
                 <div className="repository-item-main">
                   <div className="repository-item-details">
                     <h2>{item.name}</h2>
-                    <p>{item.article}</p>
+                    <p>Арт: {item.article}</p>
                   </div>
 
                   <div className="repository-item-stock">
