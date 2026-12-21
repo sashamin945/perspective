@@ -6,6 +6,7 @@ import mainIcon from "../assets/main.svg";
 import documentIcon from "../assets/Document.svg";
 import addressIcon from "../assets/address.svg";
 import dataIcon from "../assets/data.svg";
+import storageIcon from "../assets/repository.svg";
 import "./MasterRequests.css";
 
 const assigned = [
@@ -149,6 +150,11 @@ function MasterRequests() {
         <Link className="selected" to="/master-requests">
           <img src={documentIcon} alt="" />
           Мои заявки
+        </Link>
+
+        <Link to="/master-storage">
+          <img src={storageIcon} alt="" />
+            Склад
         </Link>
       </nav>
     </main>

@@ -11,7 +11,7 @@ import AdminLogin from "./pages/AdminLogin";
 import MasterLogin from "./pages/MasterLogin";
 import SetPassword from "./pages/SetPassword";
 import RepositoryAdmin from "./pages/RepositoryAdmin";
-import AddRepositoryItem from "./pages/AddRepositoryItem";
+import RepositoryMaster from "./pages/RepositoryMaster";
 import Profile from "./pages/Profile";
 
 function App() {
@@ -22,14 +22,11 @@ function App() {
 
         <Route path="/admin-home" element={<AdminHome />} />
         <Route path="/admin-storage" element={<RepositoryAdmin />} />
-        <Route
-          path="/admin-storage/add"
-          element={<AddRepositoryItem />}
-        />
         <Route path="/admin-requests" element={<AdminRequests />} />
 
         <Route path="/master-home" element={<MasterHome />} />
         <Route path="/master-requests" element={<MasterRequests />} />
+        <Route path="/master-storage" element={<RepositoryMaster />} />
 
         <Route path="/create-request" element={<CreateRequest />} />
         <Route path="/request-master/:id" element={<RequestCardMaster />} />

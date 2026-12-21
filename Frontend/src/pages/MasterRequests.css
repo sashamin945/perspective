@@ -255,8 +255,8 @@
   right: 0;
   bottom: 0;
   left: 0;
-  height: calc(62px + env(safe-area-inset-bottom));
-  padding: 7px 12px env(safe-area-inset-bottom);
+  min-height: calc(53px + env(safe-area-inset-bottom));
+  padding: 0 12px env(safe-area-inset-bottom);
   display: flex;
   align-items: center;
   justify-content: space-around;
@@ -266,13 +266,13 @@
 
 .master-home-bottom-nav a,
 .mr-bottom-nav a {
-  flex: 1;
   display: flex;
+  flex: 1;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 4px;
-  padding: 5px 8px;
+  padding: 12px 8px;
   color: #999;
   text-decoration: none;
   font-size: 12px;

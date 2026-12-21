@@ -1,0 +1,338 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+.repository-master-page {
+  --master-blue: #3e63a8;
+  width: 100%;
+  min-height: 100dvh;
+  padding: 0 0 calc(53px + env(safe-area-inset-bottom));
+  margin: 0 auto;
+  background: #fff;
+  color: #292d35;
+  font-family: "Manrope", Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+.repository-master-page *,
+.repository-master-page *::before,
+.repository-master-page *::after {
+  box-sizing: border-box;
+}
+
+.repository-master-header {
+  min-height: 88px;
+  width: 100%;
+  padding: 19px 17px 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--master-blue);
+  border-radius: 0 0 5px 5px;
+}
+
+.repository-master-header img {
+  display: block;
+  width: 185px;
+  height: 65px;
+  object-fit: contain;
+  object-position: center;
+}
+
+.repository-master-content {
+  min-height: calc(100dvh - 88px);
+  padding: 21px 25px 85px;
+  background: #fff;
+}
+
+.repository-master-title {
+  margin: 0 0 30px;
+  color: #506b91;
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: 27px;
+  line-height: 1.25;
+  font-weight: 700;
+  text-align: center;
+}
+
+.repository-master-search {
+  display: block;
+  width: 100%;
+  height: 30px;
+  margin-bottom: 14px;
+}
+
+.repository-master-search input {
+  width: 100%;
+  height: 100%;
+  padding: 0 14px;
+  border: 1px solid #d5d5d5;
+  border-radius: 20px;
+  outline: none;
+  background: #fff;
+  color: #292d35;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 11px;
+}
+
+.repository-master-search input::placeholder {
+  color: #999;
+}
+
+.repository-master-search input:focus {
+  border-color: var(--master-blue);
+  box-shadow: 0 0 0 3px rgba(62, 99, 168, 0.1);
+}
+
+.repository-master-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 24px;
+}
+
+.repository-master-buttons button {
+  width: 100%;
+  min-height: 33px;
+  padding: 7px 12px;
+  border: none;
+  border-radius: 9px;
+  background: var(--master-blue);
+  color: #fff;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.repository-master-buttons button:active {
+  background: #304f8c;
+  transform: scale(0.99);
+}
+
+.repository-master-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.repository-master-item {
+  min-height: 65px;
+  padding: 11px 15px 10px 19px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  border: 1px solid #dedede;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.035);
+}
+
+.repository-master-item-info {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.repository-master-item-info h2 {
+  margin: 0 0 3px;
+  color: #202126;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.35;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+.repository-master-item-info p {
+  margin: 0;
+  color: #929292;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 12px;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.repository-master-stock {
+  min-width: 88px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  text-align: right;
+}
+
+.repository-master-stock strong {
+  color: #202126;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.repository-master-stock span {
+  color: #a0a0a0;
+  font-size: 10px;
+  line-height: 1.3;
+}
+
+.repository-master-empty {
+  padding: 24px 12px;
+  color: #929292;
+  font-size: 13px;
+  text-align: center;
+}
+
+.repository-master-bottom-nav {
+  position: fixed;
+  z-index: 10;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  min-height: calc(53px + env(safe-area-inset-bottom));
+  padding: 0 12px env(safe-area-inset-bottom);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  border-top: 1px solid #dedede;
+  background: #fff;
+}
+
+.repository-master-bottom-nav a {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 12px 8px;
+  color: #999;
+  text-decoration: none;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.repository-master-bottom-nav img {
+  width: 21px;
+  height: 21px;
+  object-fit: contain;
+}
+
+.repository-master-bottom-nav a.selected {
+  color: var(--master-blue);
+}
+
+.repository-master-backdrop {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(22, 30, 45, 0.42);
+}
+
+.repository-master-modal {
+  width: 100%;
+  max-width: 390px;
+  padding: 22px 18px calc(20px + env(safe-area-inset-bottom));
+  border-radius: 20px 20px 14px 14px;
+  background: #fff;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+}
+
+.repository-master-modal h2 {
+  margin: 0 0 18px;
+  color: #354f7b;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.repository-master-modal form {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.repository-master-modal label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #555d6b;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.repository-master-modal input,
+.repository-master-modal select {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid #d8dce3;
+  border-radius: 10px;
+  outline: none;
+  background: #fff;
+  color: #242832;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 14px;
+}
+
+.repository-master-modal-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 5px;
+}
+
+.repository-master-modal-actions button {
+  flex: 1;
+  min-height: 42px;
+  border: 0;
+  border-radius: 10px;
+  color: #fff;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.repository-master-modal-actions .save {
+  background: var(--master-blue);
+}
+
+.repository-master-modal-actions .cancel {
+  background: #a76660;
+}
+
+.repository-master-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 360px) {
+  .repository-master-content {
+    padding-right: 17px;
+    padding-left: 17px;
+  }
+
+  .repository-master-item {
+    padding-right: 10px;
+    padding-left: 13px;
+  }
+
+  .repository-master-stock {
+    min-width: 83px;
+  }
+}

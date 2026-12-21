@@ -1,4 +1,3 @@
-
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import logo from "../assets/logo.svg";
@@ -7,6 +6,7 @@ import dateIcon from "../assets/data.svg";
 import mainIcon from "../assets/main.svg";
 import documentIcon from "../assets/Document.svg";
 import Button from "../components/Button";
+import storageIcon from "../assets/repository.svg";
 import "./MasterHome.css";
 
 const demoRequests = [
@@ -369,6 +369,11 @@ function MasterHome() {
         <Link to="/master-requests">
           <img src={documentIcon} alt="" />
           Мои заявки
+        </Link>
+
+        <Link to="/master-storage">
+          <img src={storageIcon} alt="" />
+          Склад
         </Link>
       </nav>
     </main>
