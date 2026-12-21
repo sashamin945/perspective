@@ -55,3 +55,12 @@ def execute_update_returning(query, params):
         raise
     finally:
         conn.close()
+
+def execute_script(sql_script):
+    conn = get_conn()
+    try:
+        with conn.cursor() as cur:
+            cur.execute(sql_script)
+            conn.commit()
+    finally:
+        conn.close()
