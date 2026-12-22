@@ -1,7 +1,7 @@
 from datetime import datetime, timedelta
 import jwt
 from werkzeug.security import generate_password_hash, check_password_hash
-from db import execute_query, execute_one, execute_insert_returning, execute_update_returning
+from db import execute_query, execute_one, execute_insert_returning, execute_update_returning, execute_update
 
 VALID_STATUSES = ["new", "assigned", "in_progress", "completed", "cancelled"]
 
@@ -218,8 +218,19 @@ def seed_users():
     test_users = [
         {"login": "admin001", "full_name": "Иванов Иван Иванович", "phone": "+79991111111",
          "email": "ivanov@company.ru", "role": "admin", "temp_password": "TEMP-ADMIN-001"},
+        {"login": "admin002", "full_name": "Смирнова Анна Сергеевна", "phone": "+79994444444",
+         "email": "smirnova@company.ru", "role": "admin", "temp_password": "TEMP-ADMIN-002"},
+        {"login": "admin003", "full_name": "Волкова Мария Ивановна", "phone": "+79996666666",
+         "email": "volkova@company.ru", "role": "admin", "temp_password": "TEMP-ADMIN-003"},
+
         {"login": "master001", "full_name": "Петров Петр Петрович", "phone": "+79992222222",
          "email": "petrov@company.ru", "role": "master", "temp_password": "TEMP-MASTER-001"},
+        {"login": "master002", "full_name": "Сидоров Сидор Сидорович", "phone": "+79993333333",
+         "email": "sidorov@company.ru", "role": "master", "temp_password": "TEMP-MASTER-002"},
+        {"login": "master003", "full_name": "Кузнецов Алексей Дмитриевич", "phone": "+79995555555",
+         "email": "kuznetsov@company.ru", "role": "master", "temp_password": "TEMP-MASTER-003"},
+        {"login": "master004", "full_name": "Новиков Дмитрий Олегович", "phone": "+79997777777",
+         "email": "novikov@company.ru", "role": "master", "temp_password": "TEMP-MASTER-004"},
     ]
     created = []
     for u in test_users:
@@ -234,6 +245,15 @@ def seed_users():
              hash_password(u["temp_password"]))
         )
         created.append(u)
+
+    for u in created:
+        if u["role"] == "master":
+            master = execute_one("SELECT id FROM masters WHERE name = %s", (u["full_name"],))
+            if master:
+                execute_update_returning(
+                    "UPDATE users SET master_id = %s WHERE login = %s RETURNING *",
+                    (master["id"], u["login"])
+                )
     return created
 
 def get_user_by_login(login):

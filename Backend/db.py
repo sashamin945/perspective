@@ -64,3 +64,15 @@ def execute_script(sql_script):
             conn.commit()
     finally:
         conn.close()
+
+def execute_update(query, params):
+    conn = get_conn()
+    try:
+        with conn.cursor() as cur:
+            cur.execute(query, params)
+            conn.commit()
+    except Exception:
+        conn.rollback()
+        raise
+    finally:
+        conn.close()
