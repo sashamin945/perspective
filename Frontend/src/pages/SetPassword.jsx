@@ -1,13 +1,14 @@
-
 import { useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import logo from "../assets/logo.svg";
 import Button from "../components/Button";
 import Input from "../components/Input";
+import { setPermanentPassword } from "../api/requests";
 import "./SetPassword.css";
 
 function SetPassword() {
   const { role } = useParams();
+  const navigate = useNavigate();
 
   const isAdmin = role === "admin";
   const loginPath = isAdmin ? "/admin-login" : "/master-login";
@@ -15,8 +16,9 @@ function SetPassword() {
   const [password, setPassword] = useState("");
   const [repeatPassword, setRepeatPassword] = useState("");
   const [errors, setErrors] = useState({});
+  const [isLoading, setIsLoading] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     const newErrors = {};
@@ -37,9 +39,19 @@ function SetPassword() {
 
     if (Object.keys(newErrors).length > 0) return;
 
-    setErrors({
-      password: "Сохранение пароля пока не подключено",
-    });
+    try {
+      setIsLoading(true);
+
+      const data = await setPermanentPassword(password, repeatPassword);
+
+      navigate(data.user?.role === "admin" ? "/admin-home" : "/master-home");
+    } catch (error) {
+      setErrors({
+        password: error.message || "Не удалось сохранить пароль",
+      });
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -106,8 +118,9 @@ function SetPassword() {
               variant="primary"
               size="medium"
               fullWidth
+              disabled={isLoading}
             >
-              Сохранить пароль
+              {isLoading ? "Сохранение..." : "Сохранить пароль"}
             </Button>
           </form>
         </div>

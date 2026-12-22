@@ -386,7 +386,7 @@ function AdminHome() {
           Склад
         </Link>
 
-        <Link to="/profile">
+        <Link to="/settings">
           <img src={settingIcon} alt="" />
           Настройки
         </Link>

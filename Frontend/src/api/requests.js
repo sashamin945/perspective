@@ -1,32 +1,80 @@
-
 const API_URL = "http://127.0.0.1:5000/api";
 
-export async function getAllTickets() {
-  const response = await fetch(`${API_URL}/tickets`);
+function getAuthHeaders() {
+  const token = localStorage.getItem("token");
+
+  return {
+    "Content-Type": "application/json",
+    ...(token ? { Authorization: `Bearer ${token}` } : {}),
+  };
+}
+
+export async function loginUser(login, password) {
+  const response = await fetch(`${API_URL}/auth/login`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ login, password }),
+  });
+
+  const data = await response.json();
 
   if (!response.ok) {
-    throw new Error("Не удалось загрузить заявки");
+    throw new Error(data.error || "Не удалось войти");
   }
 
-  return response.json();
+  return data;
+}
+
+export async function getAllTickets() {
+  const response = await fetch(`${API_URL}/tickets`, {
+    headers: getAuthHeaders(),
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.error || "Не удалось загрузить заявки");
+  }
+
+  return data;
 }
 
 export async function getAllMasters() {
-  const response = await fetch(`${API_URL}/masters`);
+  const response = await fetch(`${API_URL}/masters`, {
+    headers: getAuthHeaders(),
+  });
+
+  const data = await response.json();
 
   if (!response.ok) {
-    throw new Error("Не удалось загрузить мастеров");
+    throw new Error(data.error || "Не удалось загрузить мастеров");
   }
 
-  return response.json();
+  return data;
+}
+
+export async function createTicket(ticketData) {
+  const response = await fetch(`${API_URL}/tickets`, {
+    method: "POST",
+    headers: getAuthHeaders(),
+    body: JSON.stringify(ticketData),
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.error || "Не удалось создать заявку");
+  }
+
+  return data;
 }
 
 export async function assignMaster(ticketId, masterId) {
   const response = await fetch(`${API_URL}/tickets/${ticketId}/assign`, {
     method: "PATCH",
-    headers: {
-      "Content-Type": "application/json",
-    },
+    headers: getAuthHeaders(),
     body: JSON.stringify({ master_id: masterId }),
   });
 
@@ -42,9 +90,7 @@ export async function assignMaster(ticketId, masterId) {
 export async function updateTicketStatus(ticketId, status) {
   const response = await fetch(`${API_URL}/tickets/${ticketId}/status`, {
     method: "PATCH",
-    headers: {
-      "Content-Type": "application/json",
-    },
+    headers: getAuthHeaders(),
     body: JSON.stringify({ status }),
   });
 
@@ -53,6 +99,66 @@ export async function updateTicketStatus(ticketId, status) {
   if (!response.ok) {
     throw new Error(data.error || "Не удалось изменить статус");
   }
+
+  return data;
+}
+
+export async function verifyTemporaryCredentials(login, tempPassword, role) {
+  localStorage.removeItem("activation_token");
+
+  const response = await fetch(`${API_URL}/auth/verify-temporary`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      login,
+      temp_password: tempPassword,
+      role,
+    }),
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.error || "Не удалось активировать аккаунт");
+  }
+
+  if (!data.activation_token) {
+    throw new Error("Сервер не вернул токен активации");
+  }
+
+  localStorage.setItem("activation_token", data.activation_token);
+
+  return data;
+}
+
+export async function setPermanentPassword(password, passwordConfirm) {
+  const activationToken = localStorage.getItem("activation_token");
+
+  const response = await fetch(`${API_URL}/auth/set-password`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      activation_token: activationToken,
+      password,
+      password_confirm: passwordConfirm,
+    }),
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.error || "Не удалось установить пароль");
+  }
+
+  localStorage.setItem("token", data.token);
+  localStorage.setItem("user", JSON.stringify(data.user));
+
+  localStorage.removeItem("activation_token");
+  localStorage.removeItem("selectedRole");
 
   return data;
 }

@@ -3,18 +3,17 @@
 .repository-page {
   --repository-blue: #3e63a8;
   width: 100%;
-  max-width: 390px;
   min-height: 100dvh;
   position: relative;
-  margin: 0 auto;
-  padding: 0 0 calc(70px + env(safe-area-inset-bottom));
-  overflow: hidden;
+  padding: 0 0 calc(68px + env(safe-area-inset-bottom));
+  margin: 0;
   background: #fff;
-  color: #242832;
-  font-family: "Inter", Arial, sans-serif;
+  color: #292d35;
+  font-family: "Manrope", Arial, sans-serif;
   text-align: left;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.035);
+  box-sizing: border-box;
 }
+
 .repository-page *,
 .repository-page *::before,
 .repository-page *::after {
@@ -44,7 +43,11 @@
   object-fit: contain;
 }
 .repository-content {
-  padding: 20px 15px 28px;
+  position: relative;
+  min-height: calc(100dvh - 88px);
+  padding: 21px 17px 26px;
+  background: #fff;
+  text-align: left;
 }
 .repository-title {
   margin: 0 0 26px;
@@ -235,6 +238,7 @@
   padding: 12px 8px;
   color: #999;
   text-decoration: none;
+  font-family: "Manrope", Arial, sans-serif;
   font-size: 12px;
   white-space: nowrap;
 }
@@ -245,7 +249,7 @@
   object-fit: contain;
 }
 
-.repository-bottom-nav a.selected {
+.repository-bottom-nav a.active {
   color: #3e63a8;
 }
 

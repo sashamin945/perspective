@@ -27,7 +27,6 @@ def list_all():
     tickets = get_all_tickets()
     
     if user["role"] == "master":
-        # Мастер видит только свободные (new) и занятые (assigned)
         tickets = [t for t in tickets if t["status"] in ["new", "assigned"]]
     
     if status_filter:

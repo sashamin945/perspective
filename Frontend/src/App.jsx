@@ -13,7 +13,7 @@ import SetPassword from "./pages/SetPassword";
 import RepositoryAdmin from "./pages/RepositoryAdmin";
 import RepositoryMaster from "./pages/RepositoryMaster";
 import AddRepositoryItem from "./pages/AddRepositoryItem";
-import Profile from "./pages/Profile";
+import Settings from "./pages/Settings";
 
 function App() {
   return (
@@ -34,7 +34,7 @@ function App() {
         <Route path="/create-request" element={<CreateRequest />} />
         <Route path="/request-master/:id" element={<RequestCardMaster />} />
 
-        <Route path="/profile" element={<Profile />} />
+        <Route path="/settings" element={<Settings />} />
 
         <Route path="/admin-login" element={<AdminLogin />} />
         <Route path="/master-login" element={<MasterLogin />} />
