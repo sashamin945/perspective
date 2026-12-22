@@ -25,6 +25,7 @@ function RepositoryMaster() {
     }
   });
   const [search, setSearch] = useState("");
+  const [availabilityFilter, setAvailabilityFilter] = useState("all");
   const [operation, setOperation] = useState(null);
   const [selectedId, setSelectedId] = useState("");
   const [quantity, setQuantity] = useState("1");
@@ -36,12 +37,19 @@ function RepositoryMaster() {
   const filteredItems = useMemo(() => {
     const query = search.trim().toLocaleLowerCase("ru");
 
-    if (!query) return items;
+    return items.filter((item) => {
+      const matchesSearch = `${item.name} ${item.article}`
+        .toLocaleLowerCase("ru")
+        .includes(query);
 
-    return items.filter((item) =>
-      `${item.name} ${item.article}`.toLocaleLowerCase("ru").includes(query),
-    );
-  }, [items, search]);
+      const matchesAvailability =
+        availabilityFilter === "all" ||
+        (availabilityFilter === "available" && item.quantity > 0) ||
+        (availabilityFilter === "unavailable" && item.quantity <= 0);
+
+      return matchesSearch && matchesAvailability;
+    });
+  }, [items, search, availabilityFilter]);
 
   const openOperation = (type) => {
     setOperation(type);
@@ -113,6 +121,32 @@ function RepositoryMaster() {
           />
         </label>
 
+        <div className="repository-stock-filters">
+          <button
+            type="button"
+            className={availabilityFilter === "all" ? "active" : ""}
+            onClick={() => setAvailabilityFilter("all")}
+          >
+            Все товары
+          </button>
+
+          <button
+            type="button"
+            className={availabilityFilter === "available" ? "active" : ""}
+            onClick={() => setAvailabilityFilter("available")}
+          >
+            В наличии
+          </button>
+
+          <button
+            type="button"
+            className={availabilityFilter === "unavailable" ? "active" : ""}
+            onClick={() => setAvailabilityFilter("unavailable")}
+          >
+            Нет в наличии
+          </button>
+        </div>
+
         <div className="repository-master-buttons">
           <button
             type="button"
@@ -121,9 +155,9 @@ function RepositoryMaster() {
             Выдать товар
           </button>
 
-          <button 
-          type="button" 
-          onClick={() => navigate("/master-storage/return")}
+          <button
+            type="button"
+            onClick={() => navigate("/master-storage/return")}
           >
             Сделать возврат
           </button>

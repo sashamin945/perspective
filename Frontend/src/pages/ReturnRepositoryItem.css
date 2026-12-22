@@ -208,6 +208,38 @@
   color: var(--return-blue);
 }
 
+.repository-stock-filters {
+  display: flex;
+  gap: 7px;
+  width: 100%;
+  margin: 14px 0 20px;
+}
+
+.repository-stock-filters button {
+  flex: 1;
+  min-width: 0;
+  min-height: 34px;
+  padding: 6px 4px;
+  border: 1px solid #d8dce3;
+  border-radius: 8px;
+  background: #fff;
+  color: #777;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.repository-stock-filters button.active {
+  border-color: #3e63a8;
+  background: #3e63a8;
+  color: #fff;
+}
+
+.repository-stock-filters button:active {
+  transform: scale(0.98);
+}
+
 @media (max-width: 360px) {
   .return-repository-content {
     padding-right: 25px;

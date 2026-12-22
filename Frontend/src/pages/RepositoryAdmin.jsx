@@ -28,6 +28,7 @@ function RepositoryAdmin() {
   });
 
   const [search, setSearch] = useState("");
+  const [availabilityFilter, setAvailabilityFilter] = useState("all");
 
   useEffect(() => {
     localStorage.setItem("repositoryItems", JSON.stringify(items));
@@ -36,12 +37,19 @@ function RepositoryAdmin() {
   const filteredItems = useMemo(() => {
     const query = search.trim().toLocaleLowerCase("ru");
 
-    if (!query) return items;
+    return items.filter((item) => {
+      const matchesSearch = `${item.name} ${item.article}`
+        .toLocaleLowerCase("ru")
+        .includes(query);
 
-    return items.filter((item) =>
-      `${item.name} ${item.article}`.toLocaleLowerCase("ru").includes(query)
-    );
-  }, [items, search]);
+      const matchesAvailability =
+        availabilityFilter === "all" ||
+        (availabilityFilter === "available" && item.quantity > 0) ||
+        (availabilityFilter === "unavailable" && item.quantity <= 0);
+
+      return matchesSearch && matchesAvailability;
+    });
+  }, [items, search, availabilityFilter]);
 
   const deleteItem = (id) => {
     if (!window.confirm("Удалить этот товар со склада?")) return;
@@ -61,9 +69,7 @@ function RepositoryAdmin() {
         <h1 className="repository-title">Склад</h1>
 
         <label className="repository-search">
-          <span className="sr-only">
-            Поиск по названию или артикулу
-          </span>
+          <span className="sr-only">Поиск по названию или артикулу</span>
 
           <input
             type="search"
@@ -72,6 +78,32 @@ function RepositoryAdmin() {
             onChange={(event) => setSearch(event.target.value)}
           />
         </label>
+
+        <div className="repository-stock-filters">
+          <button
+            type="button"
+            className={availabilityFilter === "all" ? "active" : ""}
+            onClick={() => setAvailabilityFilter("all")}
+          >
+            Все товары
+          </button>
+
+          <button
+            type="button"
+            className={availabilityFilter === "available" ? "active" : ""}
+            onClick={() => setAvailabilityFilter("available")}
+          >
+            В наличии
+          </button>
+
+          <button
+            type="button"
+            className={availabilityFilter === "unavailable" ? "active" : ""}
+            onClick={() => setAvailabilityFilter("unavailable")}
+          >
+            Нет в наличии
+          </button>
+        </div>
 
         <Link
           to="/admin-storage/add"
@@ -94,9 +126,7 @@ function RepositoryAdmin() {
 
                   <div className="repository-item-stock">
                     <strong>
-                      {item.quantity > 0
-                        ? "В наличии"
-                        : "Нет в наличии"}
+                      {item.quantity > 0 ? "В наличии" : "Нет в наличии"}
                     </strong>
                     <span>{item.quantity} шт.</span>
                   </div>
