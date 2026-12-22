@@ -1,5 +1,5 @@
-import { useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useMemo, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import logo from "../assets/logo.svg";
 import mainIcon from "../assets/main.svg";
 import documentIcon from "../assets/Document.svg";
@@ -15,11 +15,23 @@ const starterItems = [
 ];
 
 function RepositoryMaster() {
-  const [items, setItems] = useState(starterItems);
+  const navigate = useNavigate();
+  const [items, setItems] = useState(() => {
+    try {
+      const savedItems = localStorage.getItem("repositoryItems");
+      return savedItems ? JSON.parse(savedItems) : starterItems;
+    } catch {
+      return starterItems;
+    }
+  });
   const [search, setSearch] = useState("");
   const [operation, setOperation] = useState(null);
   const [selectedId, setSelectedId] = useState("");
   const [quantity, setQuantity] = useState("1");
+
+  useEffect(() => {
+    localStorage.setItem("repositoryItems", JSON.stringify(items));
+  }, [items]);
 
   const filteredItems = useMemo(() => {
     const query = search.trim().toLocaleLowerCase("ru");
@@ -27,9 +39,7 @@ function RepositoryMaster() {
     if (!query) return items;
 
     return items.filter((item) =>
-      `${item.name} ${item.article}`
-        .toLocaleLowerCase("ru")
-        .includes(query)
+      `${item.name} ${item.article}`.toLocaleLowerCase("ru").includes(query),
     );
   }, [items, search]);
 
@@ -76,7 +86,7 @@ function RepositoryMaster() {
               ? item.quantity - amount
               : item.quantity + amount,
         };
-      })
+      }),
     );
 
     closeOperation();
@@ -106,14 +116,14 @@ function RepositoryMaster() {
         <div className="repository-master-buttons">
           <button
             type="button"
-            onClick={() => openOperation("issue")}
+            onClick={() => navigate("/master-storage/issue")}
           >
             Выдать товар
           </button>
 
-          <button
-            type="button"
-            onClick={() => openOperation("return")}
+          <button 
+          type="button" 
+          onClick={() => navigate("/master-storage/return")}
           >
             Сделать возврат
           </button>
@@ -122,10 +132,7 @@ function RepositoryMaster() {
         <div className="repository-master-list" aria-live="polite">
           {filteredItems.length > 0 ? (
             filteredItems.map((item) => (
-              <article
-                className="repository-master-item"
-                key={item.id}
-              >
+              <article className="repository-master-item" key={item.id}>
                 <div className="repository-master-item-info">
                   <h2>{item.name}</h2>
                   <p>Арт: {item.article}</p>
@@ -133,9 +140,7 @@ function RepositoryMaster() {
 
                 <div className="repository-master-stock">
                   <strong>
-                    {item.quantity > 0
-                      ? "В наличии"
-                      : "Нет в наличии"}
+                    {item.quantity > 0 ? "В наличии" : "Нет в наличии"}
                   </strong>
                   <span>{item.quantity} шт</span>
                 </div>
@@ -185,9 +190,7 @@ function RepositoryMaster() {
             aria-labelledby="repository-master-modal-title"
           >
             <h2 id="repository-master-modal-title">
-              {operation === "issue"
-                ? "Выдать товар"
-                : "Сделать возврат"}
+              {operation === "issue" ? "Выдать товар" : "Сделать возврат"}
             </h2>
 
             <form onSubmit={saveOperation}>
@@ -195,9 +198,7 @@ function RepositoryMaster() {
                 Товар
                 <select
                   value={selectedId}
-                  onChange={(event) =>
-                    setSelectedId(event.target.value)
-                  }
+                  onChange={(event) => setSelectedId(event.target.value)}
                 >
                   {items.map((item) => (
                     <option key={item.id} value={item.id}>
@@ -215,9 +216,7 @@ function RepositoryMaster() {
                   step="1"
                   required
                   value={quantity}
-                  onChange={(event) =>
-                    setQuantity(event.target.value)
-                  }
+                  onChange={(event) => setQuantity(event.target.value)}
                 />
               </label>
 

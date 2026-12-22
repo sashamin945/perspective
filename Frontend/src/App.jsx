@@ -14,6 +14,8 @@ import RepositoryAdmin from "./pages/RepositoryAdmin";
 import RepositoryMaster from "./pages/RepositoryMaster";
 import AddRepositoryItem from "./pages/AddRepositoryItem";
 import Settings from "./pages/Settings";
+import IssueRepositoryItem from "./pages/IssueRepositoryItem";
+import ReturnRepositoryItem from "./pages/ReturnRepositoryItem";
 
 function App() {
   return (
@@ -24,12 +26,13 @@ function App() {
         <Route path="/admin-home" element={<AdminHome />} />
         <Route path="/admin-storage" element={<RepositoryAdmin />} />
         <Route path="/admin-requests" element={<AdminRequests />} />
-        <Route path="/admin-storage/add" element={<AddRepositoryItem />}
-/>
+        <Route path="/admin-storage/add" element={<AddRepositoryItem />} />
 
         <Route path="/master-home" element={<MasterHome />} />
         <Route path="/master-requests" element={<MasterRequests />} />
         <Route path="/master-storage" element={<RepositoryMaster />} />
+        <Route path="/master-storage/issue" element={<IssueRepositoryItem />} />
+        <Route path="/master-storage/return" element={<ReturnRepositoryItem />} />
 
         <Route path="/create-request" element={<CreateRequest />} />
         <Route path="/request-master/:id" element={<RequestCardMaster />} />

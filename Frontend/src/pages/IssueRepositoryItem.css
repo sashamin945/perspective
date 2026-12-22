@@ -1,0 +1,227 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+.issue-repository-page {
+  --issue-blue: #3e63a8;
+
+  width: 100%;
+  max-width: 390px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding-bottom: calc(53px + env(safe-area-inset-bottom));
+  background: #fff;
+  color: #292d35;
+  font-family: "Manrope", Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+.issue-repository-page *,
+.issue-repository-page *::before,
+.issue-repository-page *::after {
+  box-sizing: border-box;
+}
+
+.issue-repository-header {
+  min-height: 88px;
+  width: 100%;
+  padding: 19px 17px 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--issue-blue);
+  border-radius: 0 0 5px 5px;
+}
+
+.issue-repository-header img {
+  display: block;
+  width: 185px;
+  height: 65px;
+  object-fit: contain;
+}
+
+.issue-repository-content {
+  min-height: calc(100dvh - 88px);
+  padding: 25px 28px 85px;
+  background: #fff;
+}
+
+.issue-repository-heading {
+  position: relative;
+  min-height: 48px;
+  margin-bottom: 27px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.issue-repository-heading h1 {
+  margin: 0;
+  color: #506b91;
+  font-size: 27px;
+  line-height: 1.3;
+  font-weight: 600;
+  text-align: center;
+}
+
+.issue-repository-back {
+  position: absolute;
+  left: -15px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 30px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #292d35;
+  text-decoration: none;
+  font-family: Arial, sans-serif;
+  font-size: 34px;
+  line-height: 1;
+}
+
+.issue-repository-form {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  gap: 20px;
+}
+
+.issue-repository-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #444;
+  font-size: 15px;
+  line-height: 1.4;
+  font-weight: 700;
+}
+
+.issue-repository-form input,
+.issue-repository-form select {
+  width: 100%;
+  height: 41px;
+  padding: 0 14px;
+  border: 1px solid #bcbcbc;
+  border-radius: 10px;
+  outline: none;
+  background: #fff;
+  color: #292d35;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.issue-repository-form input::placeholder {
+  color: #aaa;
+}
+
+.issue-repository-form select {
+  appearance: none;
+  padding-right: 35px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23999999' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+}
+
+.issue-repository-form input:focus,
+.issue-repository-form select:focus {
+  border-color: var(--issue-blue);
+  box-shadow: 0 0 0 3px rgba(62, 99, 168, 0.1);
+}
+
+.issue-repository-form button {
+  width: 100%;
+  min-height: 41px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 10px;
+  background: var(--issue-blue);
+  color: #fff;
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.issue-repository-form button:active {
+  background: #304f8c;
+  transform: scale(0.99);
+}
+
+.issue-repository-form button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.issue-repository-empty {
+  margin: 0;
+  color: #999;
+  font-size: 12px;
+  text-align: center;
+}
+
+.issue-repository-bottom-nav {
+  position: fixed;
+  z-index: 10;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  min-height: calc(53px + env(safe-area-inset-bottom));
+  padding: 0 12px env(safe-area-inset-bottom);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  border-top: 1px solid #dedede;
+  background: #fff;
+}
+
+.issue-repository-bottom-nav a {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 12px 8px;
+  color: #999;
+  text-decoration: none;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.issue-repository-bottom-nav img {
+  width: 21px;
+  height: 21px;
+  object-fit: contain;
+}
+
+.issue-repository-bottom-nav a.selected {
+  color: var(--issue-blue);
+}
+
+.issue-repository-form .input-error,
+.issue-repository-form select.input-error {
+  border: 1px solid #e04444;
+  box-shadow: 0 0 0 2px rgba(224, 68, 68, 0.08);
+}
+
+.issue-repository-form .field-error {
+  margin-top: -3px;
+  color: #e04444;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+@media (max-width: 360px) {
+  .issue-repository-content {
+    padding-right: 25px;
+    padding-left: 25px;
+  }
+
+  .issue-repository-heading h1 {
+    font-size: 23px;
+  }
+}
