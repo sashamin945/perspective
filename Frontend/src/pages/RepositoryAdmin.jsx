@@ -168,7 +168,7 @@ function RepositoryAdmin() {
           <span>Склад</span>
         </Link>
 
-        <Link to="/profile" className="repository-nav-link">
+        <Link to="/settings" className="repository-nav-link">
           <img src={settingsIcon} alt="" />
           <span>Настройки</span>
         </Link>

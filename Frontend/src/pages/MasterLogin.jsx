@@ -3,7 +3,10 @@ import { Link, useNavigate } from "react-router-dom";
 import logo from "../assets/logo.svg";
 import Button from "../components/Button";
 import Input from "../components/Input";
-import { verifyTemporaryCredentials } from "../api/requests";
+import {
+  loginUser,
+  verifyTemporaryCredentials,
+} from "../api/requests";
 import "./MasterLogin.css";
 
 function MasterLogin() {
@@ -34,12 +37,35 @@ function MasterLogin() {
     try {
       setIsLoading(true);
 
-      await verifyTemporaryCredentials(login.trim(), password, "master");
+      try {
+        const data = await loginUser(login.trim(), password);
 
-      navigate("/set-password/master");
+        if (data.user?.role !== "master") {
+          localStorage.removeItem("token");
+          localStorage.removeItem("user");
+          throw new Error("Этот аккаунт не является аккаунтом мастера");
+        }
+
+        navigate("/master-home");
+      } catch (loginError) {
+        if (
+          loginError.message !==
+          "Account not activated. Please set your permanent password first"
+        ) {
+          throw loginError;
+        }
+
+        await verifyTemporaryCredentials(
+          login.trim(),
+          password,
+          "master"
+        );
+
+        navigate("/set-password/master");
+      }
     } catch (error) {
       setErrors({
-        login: error.message || "Не удалось проверить данные",
+        login: error.message || "Не удалось выполнить вход",
       });
     } finally {
       setIsLoading(false);
@@ -79,17 +105,13 @@ function MasterLogin() {
 
             <Input
               id="master-password"
-              label="Временный пароль"
+              label="Пароль"
               type="password"
-              placeholder="Введите временный пароль"
+              placeholder="Введите пароль"
               value={password}
               onChange={(e) => {
                 setPassword(e.target.value);
-                setErrors((prev) => ({
-                  ...prev,
-                  password: "",
-                  login: "",
-                }));
+                setErrors({});
               }}
               error={!!errors.password}
               helperText={errors.password}
@@ -103,7 +125,7 @@ function MasterLogin() {
               fullWidth
               disabled={isLoading}
             >
-              {isLoading ? "Проверка..." : "Продолжить"}
+              {isLoading ? "Вход..." : "Войти"}
             </Button>
           </form>
         </div>

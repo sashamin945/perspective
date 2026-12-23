@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import logo from "../assets/logo.svg";
 import Button from "../components/Button";
 import Input from "../components/Input";
-import { verifyTemporaryCredentials } from "../api/requests";
+import { loginUser, verifyTemporaryCredentials } from "../api/requests";
 import "./AdminLogin.css";
 
 function AdminLogin() {
@@ -34,9 +34,43 @@ function AdminLogin() {
     try {
       setIsLoading(true);
 
-      await verifyTemporaryCredentials(login.trim(), password, "admin");
+      try {
+        const data = await loginUser(login.trim(), password);
 
-      navigate("/set-password/admin");
+        if (data.user?.role !== "admin") {
+          localStorage.removeItem("token");
+          localStorage.removeItem("user");
+          throw new Error("Этот аккаунт не является аккаунтом администратора");
+        }
+
+        navigate("/admin-home");
+        return;
+      } catch (loginError) {
+        localStorage.removeItem("token");
+        localStorage.removeItem("user");
+
+        if (
+          loginError.message ===
+          "Этот аккаунт не является аккаунтом администратора"
+        ) {
+          throw loginError;
+        }
+
+        try {
+          await verifyTemporaryCredentials(
+            login.trim(),
+            password,
+            "admin"
+          );
+
+          navigate("/set-password/admin");
+          return;
+        } catch (temporaryError) {
+          throw new Error(
+            temporaryError.message || loginError.message
+          );
+        }
+      }
     } catch (error) {
       setErrors({
         login: error.message || "Не удалось проверить данные",
@@ -83,9 +117,9 @@ function AdminLogin() {
 
             <Input
               id="admin-password"
-              label="Временный пароль"
+              label="Пароль"
               type="password"
-              placeholder="Введите временный пароль"
+              placeholder="Введите пароль"
               value={password}
               onChange={(e) => {
                 setPassword(e.target.value);
@@ -95,8 +129,8 @@ function AdminLogin() {
                   login: "",
                 }));
               }}
-              error={!!errors.password}
-              helperText={errors.password}
+              error={!!errors.password || !!errors.login}
+              helperText={errors.password || errors.login}
               autoComplete="current-password"
             />
 
@@ -107,7 +141,7 @@ function AdminLogin() {
               fullWidth
               disabled={isLoading}
             >
-              {isLoading ? "Проверка..." : "Продолжить"}
+              {isLoading ? "Проверка..." : "Войти"}
             </Button>
           </form>
         </div>
@@ -115,5 +149,4 @@ function AdminLogin() {
     </main>
   );
 }
-
 export default AdminLogin;

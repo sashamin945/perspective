@@ -38,17 +38,31 @@ def generate_ticket_number():
     else:
         num = 1
     return f"T-{num:04d}"
-
 def create_ticket(data):
     ticket_number = generate_ticket_number()
+
     return execute_insert_returning(
-        """INSERT INTO tickets (ticket_number, title, client_name, client_phone,
-                               address, problem_text, priority, status)
+        """INSERT INTO tickets (
+               ticket_number,
+               title,
+               client_name,
+               client_phone,
+               address,
+               problem_text,
+               priority,
+               status
+           )
            VALUES (%s, %s, %s, %s, %s, %s, %s, 'new')
            RETURNING *""",
-        (ticket_number, data.get("title", ""), data["client_name"],
-         data.get("client_phone", ""), data.get("address", ""),
-         data.get("problem_text", ""), data.get("priority", "normal"))
+        (
+            ticket_number,
+            data.get("title", ""),
+            data.get("client_name") or data.get("customer", ""),
+            data.get("client_phone") or data.get("phone", ""),
+            data.get("address", ""),
+            data.get("problem_text") or data.get("description", ""),
+            data.get("priority", "normal")
+        )
     )
 
 def get_all_tickets():

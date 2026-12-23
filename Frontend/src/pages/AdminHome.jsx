@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import logo from "../assets/logo.svg";
@@ -7,60 +6,8 @@ import addressIcon from "../assets/address.svg";
 import dataIcon from "../assets/data.svg";
 import settingIcon from "../assets/Settings.svg";
 import storageIcon from "../assets/repository.svg";
+import { getAllTickets, deleteTicket } from "../api/requests";
 import "./AdminHome.css";
-
-const initialRequests = [
-  {
-    id: 12,
-    title: "Установка видеокамеры",
-    description:
-      "Нужно установить новые видеокамеры в колледже. Старые сняты, новые нужно подключить к системе.",
-    address: "Москва, ул. Ленина, 12",
-    date: "12.12.2026",
-    createdAt: "2026-12-12",
-    customer: "Пётр Петрович",
-    phone: "8 967 455 00 99",
-    status: "new",
-    urgency: "Высокая",
-  },
-  {
-    id: 13,
-    title: "Замена электронного дверного замка",
-    description: "Необходимо заменить электронный замок.",
-    address: "Москва, ул. Пушкина, 45",
-    date: "10.12.2026",
-    createdAt: "2026-12-10",
-    customer: "Пётр Петрович",
-    phone: "8 967 455 00 99",
-    status: "accepted",
-    master: "Иван Иванов",
-    urgency: "Средняя",
-  },
-  {
-    id: 14,
-    title: "Проверка системы видеонаблюдения",
-    description: "Проверить работу камер и подключение к системе.",
-    address: "Москва, ул. Центральная, 8",
-    date: "09.12.2026",
-    createdAt: "2026-12-09",
-    customer: "Анна Смирнова",
-    phone: "8 900 123 45 67",
-    status: "cancelled",
-    urgency: "Низкая",
-  },
-  {
-    id: 15,
-    title: "Проверка дверного замка",
-    description: "Проверить исправность электронного замка.",
-    address: "Москва, ул. Гагарина, 7",
-    date: "18.12.2026",
-    createdAt: "2026-12-18",
-    customer: "Сергей Иванов",
-    phone: "8 901 234 56 78",
-    status: "new",
-    urgency: "Средняя",
-  },
-];
 
 const getToday = () => {
   const today = new Date();
@@ -82,8 +29,40 @@ const urgencyOptions = [
   { value: "Низкая", label: "Низкая" },
 ];
 
+
+const formatTicket = (ticket) => {
+  const created = new Date(ticket.created_at);
+
+  const year = created.getFullYear();
+  const month = String(created.getMonth() + 1).padStart(2, "0");
+  const day = String(created.getDate()).padStart(2, "0");
+
+  const priorities = {
+    high: "Высокая",
+    normal: "Средняя",
+    low: "Низкая",
+  };
+
+  return {
+    id: ticket.id,
+    title: ticket.title,
+    description: ticket.problem_text,
+    address: ticket.address,
+    date: created.toLocaleDateString("ru-RU"),
+    createdAt: `${year}-${month}-${day}`,
+    customer: ticket.client_name,
+    phone: ticket.client_phone,
+    status: ticket.status === "assigned" ? "accepted" : ticket.status,
+    master: ticket.master_name || "",
+    urgency: priorities[ticket.priority] || "Средняя",
+  };
+};
+
 function AdminHome() {
-  const [requests, setRequests] = useState(initialRequests);
+  const [requests, setRequests] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
   const [activeTab, setActiveTab] = useState("all");
   const [dateFilter, setDateFilter] = useState("");
   const [urgencyFilter, setUrgencyFilter] = useState("all");
@@ -92,6 +71,26 @@ function AdminHome() {
   const selectedUrgency =
     urgencyOptions.find((option) => option.value === urgencyFilter)?.label ||
     "Срочность";
+
+  useEffect(() => {
+    const loadRequests = async () => {
+      try {
+        setLoading(true);
+        setError("");
+
+        const data = await getAllTickets();
+
+        setRequests(data.map(formatTicket));
+      } catch (err) {
+        console.error("Ошибка загрузки заявок:", err);
+        setError(err.message || "Не удалось загрузить заявки");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    loadRequests();
+  }, []);
 
   useEffect(() => {
     const closeMenu = (event) => {
@@ -115,17 +114,20 @@ function AdminHome() {
   const filteredRequests = requests
     .filter((request) => {
       const isActive =
-        request.status !== "cancelled" && request.status !== "completed";
+        request.status !== "cancelled" &&
+        request.status !== "completed";
 
       const isFree = !request.master && isActive;
 
       const matchesTab =
         activeTab === "all" || (activeTab === "free" && isFree);
 
-      const matchesDate = !dateFilter || request.createdAt === dateFilter;
+      const matchesDate =
+        !dateFilter || request.createdAt === dateFilter;
 
       const matchesUrgency =
-        urgencyFilter === "all" || request.urgency === urgencyFilter;
+        urgencyFilter === "all" ||
+        request.urgency === urgencyFilter;
 
       return matchesTab && matchesDate && matchesUrgency;
     })
@@ -136,22 +138,35 @@ function AdminHome() {
       current.map((request) =>
         request.id === id
           ? { ...request, status: "accepted", master: "Иван Иванов" }
-          : request,
-      ),
+          : request
+      )
     );
   };
 
   const closeRequest = (id) => {
     setRequests((current) =>
       current.map((request) =>
-        request.id === id ? { ...request, status: "completed" } : request,
-      ),
+        request.id === id
+          ? { ...request, status: "completed" }
+          : request
+      )
     );
   };
 
-  const deleteRequest = (id) => {
-    setRequests((current) => current.filter((request) => request.id !== id));
-  };
+ const deleteRequest = async (id) => {
+  try {
+    setError("");
+
+    await deleteTicket(id);
+
+    setRequests((current) =>
+      current.filter((request) => request.id !== id)
+    );
+  } catch (err) {
+    console.error("Ошибка удаления заявки:", err);
+    setError(err.message || "Не удалось удалить заявку");
+  }
+};
 
   const getUrgencyClass = (urgency) => {
     if (urgency === "Высокая") return "high";
@@ -163,7 +178,11 @@ function AdminHome() {
     <main className="admin-home">
       <header className="admin-home-header">
         <Link to="/admin-home">
-          <img src={logo} alt="Перспектива" className="admin-home-logo" />
+          <img
+            src={logo}
+            alt="Перспектива"
+            className="admin-home-logo"
+          />
         </Link>
       </header>
 
@@ -186,7 +205,9 @@ function AdminHome() {
             <button
               type="button"
               className={activeTab === "free" ? "is-active" : ""}
-              onClick={() => setActiveTab(activeTab === "free" ? "all" : "free")}
+              onClick={() =>
+                setActiveTab(activeTab === "free" ? "all" : "free")
+              }
             >
               Свободные
             </button>
@@ -233,7 +254,9 @@ function AdminHome() {
                     type="button"
                     role="option"
                     aria-selected={urgencyFilter === option.value}
-                    className={urgencyFilter === option.value ? "active" : ""}
+                    className={
+                      urgencyFilter === option.value ? "active" : ""
+                    }
                     onClick={() => chooseUrgency(option.value)}
                   >
                     {option.label}
@@ -249,7 +272,15 @@ function AdminHome() {
         </Link>
 
         <div className="admin-request-list">
-          {filteredRequests.length > 0 ? (
+          {loading ? (
+            <div className="admin-empty-message">
+              Загрузка заявок...
+            </div>
+          ) : error ? (
+            <div className="admin-empty-message">
+              {error}
+            </div>
+          ) : filteredRequests.length > 0 ? (
             filteredRequests.map((request) => {
               const isActive =
                 request.status !== "cancelled" &&
@@ -259,7 +290,10 @@ function AdminHome() {
               const isNew = isFree && isNewRequest(request);
 
               return (
-                <article className="admin-request-card" key={request.id}>
+                <article
+                  className="admin-request-card"
+                  key={request.id}
+                >
                   <div className="admin-card-top">
                     <div className="admin-card-badges">
                       {request.status === "cancelled" && (
@@ -274,17 +308,24 @@ function AdminHome() {
                         </span>
                       )}
 
-                      {request.master && request.status === "accepted" && (
-                        <span className="admin-status working">Выполняет</span>
-                      )}
+                      {request.master &&
+                        request.status === "accepted" && (
+                          <span className="admin-status working">
+                            Выполняет
+                          </span>
+                        )}
 
                       {isFree && (
                         <>
                           {isNew && (
-                            <span className="admin-status new">Новая</span>
+                            <span className="admin-status new">
+                              Новая
+                            </span>
                           )}
 
-                          <span className="admin-status free">Свободная</span>
+                          <span className="admin-status free">
+                            Свободная
+                          </span>
                         </>
                       )}
                     </div>
@@ -300,7 +341,9 @@ function AdminHome() {
 
                   <div className="admin-urgency-row">
                     <span
-                      className={`admin-urgency ${getUrgencyClass(request.urgency)}`}
+                      className={`admin-urgency ${getUrgencyClass(
+                        request.urgency
+                      )}`}
                     >
                       {request.urgency} срочность
                     </span>

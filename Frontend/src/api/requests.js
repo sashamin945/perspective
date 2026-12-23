@@ -8,7 +8,20 @@ function getAuthHeaders() {
     ...(token ? { Authorization: `Bearer ${token}` } : {}),
   };
 }
+export async function deleteTicket(ticketId) {
+  const response = await fetch(`${API_URL}/tickets/${ticketId}`, {
+    method: "DELETE",
+    headers: getAuthHeaders(),
+  });
 
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.error || "Не удалось удалить заявку");
+  }
+
+  return data;
+}
 export async function loginUser(login, password) {
   const response = await fetch(`${API_URL}/auth/login`, {
     method: "POST",
@@ -23,6 +36,9 @@ export async function loginUser(login, password) {
   if (!response.ok) {
     throw new Error(data.error || "Не удалось войти");
   }
+
+  localStorage.setItem("token", data.token);
+  localStorage.setItem("user", JSON.stringify(data.user));
 
   return data;
 }
