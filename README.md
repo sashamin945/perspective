@@ -84,9 +84,9 @@ project/
 │   └── requirements.txt
 │
 ├── Docs/
-│   ├── designer's report
-│   ├── frontender's report
-│   └── backender's report
+│   ├── designer's report.pdf
+│   ├── frontend's report.pdf
+│   └── backend's report.pdf
 │
 └── README.md
 ```
