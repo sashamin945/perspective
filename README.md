@@ -66,22 +66,29 @@ project/
 ├── Frontend/
 │   ├── public/
 │   ├── src/
-│   │   ├── api/          # взаимодействие с сервером
-│   │   ├── assets/       # изображения, логотипы и иконки
-│   │   ├── components/   # общие компоненты интерфейса
-│   │   ├── pages/        # страницы приложения
-│   │   ├── App.jsx       # маршрутизация
-│   │   └── ...
+│   │   ├── api/
+│   │   ├── assets/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   └── App.jsx
+│   │
 │   └── package.json
 │
-└── Backend/
-    ├── routes/           # серверные маршруты
-    ├── app.py            # запуск Flask-приложения
-    ├── config.py         # настройки приложения
-    ├── db.py             # работа с базой данных
-    ├── models.py         # модели и операции с данными
-    ├── init_db.sql       # SQL-скрипт создания таблиц
-    └── requirements.txt
+├── Backend/
+│   ├── routes/
+│   ├── app.py
+│   ├── config.py
+│   ├── db.py
+│   ├── models.py
+│   ├── init_db.sql
+│   └── requirements.txt
+│
+├── Docs/
+│   ├── designer's report
+│   ├── frontender's report
+│   └── backender's report
+│
+└── README.md
 ```
 
 ## Технологии
