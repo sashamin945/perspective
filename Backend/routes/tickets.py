@@ -25,13 +25,22 @@ def list_all():
     user = request.current_user
     status_filter = request.args.get("status")
     tickets = get_all_tickets()
-    
+
     if user["role"] == "master":
-        tickets = [t for t in tickets if t["status"] in ["new", "assigned"]]
-    
+        master_id = user.get("master_id")
+
+        tickets = [
+            t for t in tickets
+            if t["status"] == "new"
+            or (
+                t["master_id"] == master_id
+                and t["status"] in ["assigned", "in_progress", "completed", "cancelled"]
+            )
+        ]
+
     if status_filter:
         tickets = [t for t in tickets if t["status"] == status_filter]
-    
+
     return jsonify(tickets), 200
 
 @tickets_bp.route('/my', methods=['GET'])

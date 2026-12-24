@@ -8,20 +8,7 @@ function getAuthHeaders() {
     ...(token ? { Authorization: `Bearer ${token}` } : {}),
   };
 }
-export async function deleteTicket(ticketId) {
-  const response = await fetch(`${API_URL}/tickets/${ticketId}`, {
-    method: "DELETE",
-    headers: getAuthHeaders(),
-  });
 
-  const data = await response.json();
-
-  if (!response.ok) {
-    throw new Error(data.error || "Не удалось удалить заявку");
-  }
-
-  return data;
-}
 export async function loginUser(login, password) {
   const response = await fetch(`${API_URL}/auth/login`, {
     method: "POST",
@@ -52,6 +39,49 @@ export async function getAllTickets() {
 
   if (!response.ok) {
     throw new Error(data.error || "Не удалось загрузить заявки");
+  }
+
+  return data;
+}
+export async function respondToTicket(ticketId) {
+  const response = await fetch(`${API_URL}/tickets/${ticketId}/respond`, {
+    method: "POST",
+    headers: getAuthHeaders(),
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.error || "Не удалось принять заявку");
+  }
+
+  return data;
+}
+
+export async function deleteTicket(ticketId) {
+  const response = await fetch(`${API_URL}/tickets/${ticketId}`, {
+    method: "DELETE",
+    headers: getAuthHeaders(),
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.error || "Не удалось удалить заявку");
+  }
+
+  return data;
+}
+
+export async function getMyTickets() {
+  const response = await fetch(`${API_URL}/tickets/my`, {
+    headers: getAuthHeaders(),
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.error || "Не удалось загрузить мои заявки");
   }
 
   return data;
